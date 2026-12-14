@@ -1,34 +1,26 @@
-# Redro Portfolio
+# Redro Profile
 
-Personal portfolio of Mhamed Shasho and a directory of projects published under the Redro name.
+The official Redro portfolio for Muhammad Shasho, rebuilt as an Arabic-first editorial portfolio with a black foundation and signal-red identity.
 
-## Features
+## Direction
 
-- Responsive Arabic / English interface with RTL and LTR layouts.
-- Redesigned mobile-first layout with project categories and filters.
-- 11 Redro project cards with repository links and known live application links.
-- Profile, development interests, production/design experience, and contact section.
-- Static HTML, CSS, and JavaScript. No build step or backend required.
+The visual system uses near-black as the base, warm paper sections for contrast, and signal red for navigation, calls to action, the Redro mark, and the services band. The layout is intentionally quiet, structured, and responsive rather than template-like.
 
-## Projects
+## Run locally
 
-| Project | Repository |
-|---|---|
-| Redro Tools | https://github.com/mhamedshasho/redro-tools |
-| Redro Flowchart | https://github.com/mhamedshasho/Redro-flowchart |
-| Redro School Planner | https://github.com/mhamedshasho/redro-school-planner |
-| Redro To-Do | https://github.com/mhamedshasho/redro-to-list |
-| Redro Food Stock | https://github.com/mhamedshasho/redro-free-spoil-copy |
-| Redro Workforce | https://github.com/mhamedshasho/redro-workforce |
-| Aleppo Center Cash | https://github.com/mhamedshasho/aleppo-center-cash |
-| Redro Center Cash Offline | https://github.com/mhamedshasho/Redro-Aleppo-center-cash-offline-version- |
-| Redro Barber Manager | https://github.com/mhamedshasho/redro-barber-manager |
-| Redro Barber Client | https://github.com/mhamedshasho/redro-barber-client |
-| Redro Islamic | https://github.com/mhamedshasho/REDRO-ISLAMIC |
+```bash
+npm install
+npm run dev
+```
 
-## Deployment
+## Build
 
-The site is a static single-page website. It can be hosted on Vercel or GitHub Pages. The production portfolio URL is:
+```bash
+npm run build
+```
 
-https://redro-portfolio.vercel.app/
+## Links
 
+- Portfolio: https://redro-portfolio.vercel.app/
+- Redro Store: https://redro-store-app.vercel.app/
+- GitHub: https://github.com/mhamedshasho

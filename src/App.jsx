@@ -1,25 +1,98 @@
-import { useEffect, useState } from 'react'
-const logo = '/redro-logo.webp'
-import { ArrowUpRight, Globe2, Menu, X, Code2, Cpu, Layers3, Mail, Sparkles, MonitorSmartphone, ChevronDown, Facebook } from 'lucide-react'
-const content={
- ar:{about:'عنّي',brand:'Redro',contact:'تواصل',role:'مطور مستقل ومؤسس Redro',title:'أبني التقنية',accent:'بفكرة وهوية.',intro:'أنا محمد شاشو، مطوّر سوري مستقل وطالب تقنيات حاسوب. أؤمن أن البرمجيات الجيدة تبدأ من مشكلة حقيقية، وأن لكل منتج ناجح هوية واضحة وتجربة تستحق الاستخدام.',store:'استكشف Redro Store',facebook:'صفحتي على Facebook',status:'أتعلم، أبني، وأطوّر باستمرار',place:'سوريا · مطوّر مستقل',scroll:'اكتشف قصتي',aboutLabel:'وراء Redro',aboutTitle:'من شغف بالتقنية إلى منتجات يستخدمها الناس.',aboutText:'Redro مساحة أعمل من خلالها على تحويل الأفكار إلى تطبيقات وأدوات رقمية عملية. أتعامل مع كل مشروع كفرصة للتعلّم والتحسين، مع اهتمام خاص بالتفاصيل وسهولة الاستخدام والاستقلالية التقنية.',focusLabel:'ما الذي أعمل عليه',focusTitle:'أفكار تتحول إلى تجارب حقيقية.',f1:'تطوير البرمجيات',d1:'تطبيقات ومواقع وأدوات رقمية تركز على حل المشكلات وتقديم تجربة واضحة.',f2:'هندسة المنتجات',d2:'من الفكرة والهيكل إلى الواجهة والتجربة، مع اهتمام بالأداء والاستدامة.',f3:'التصميم والإنتاج',d3:'تجهيز ملفات الطباعة والتغليف والقص باستخدام أدوات متخصصة.',skills:'التقنيات والاهتمامات',contactLabel:'ابدأ محادثة',contactTitle:'لديك فكرة تستحق التنفيذ؟',contactText:'أرحب بالأفكار الجادة والملاحظات وفرص التعاون التقني.',email:'راسلني',footer:'أفكار مستقلة. منتجات مفيدة. هوية Redro.',storeNote:'اكتشف التطبيقات والأدوات التي أبنيها تحت اسم Redro.',signature:'INDEPENDENT BY NATURE. REDRO BY DESIGN.'},
- en:{about:'About',brand:'Redro',contact:'Contact',role:'Independent developer & Redro founder',title:'Building technology',accent:'with purpose and identity.',intro:'I’m Mhamed Shasho, a Syrian independent developer and computer technology student. I believe good software starts with a real problem—and every meaningful product deserves a clear identity and a thoughtful experience.',store:'Explore Redro Store',facebook:'Facebook page',status:'Always learning, building, and improving',place:'Syria · Independent developer',scroll:'Discover my story',aboutLabel:'The person behind Redro',aboutTitle:'From a passion for technology to products people can use.',aboutText:'Redro is where I turn ideas into practical digital products and tools. Every project is an opportunity to learn and improve, with a focus on detail, usability, and technical independence.',focusLabel:'What I work on',focusTitle:'Ideas shaped into real experiences.',f1:'Software development',d1:'Apps, websites, and digital tools built around real problems and clear experiences.',f2:'Product engineering',d2:'From concept and architecture to interface and experience, with care for performance and longevity.',f3:'Design & production',d3:'Preparing print, packaging, and cutting layouts with specialist production tools.',skills:'Technologies & interests',contactLabel:'Start a conversation',contactTitle:'Have an idea worth building?',contactText:'I welcome thoughtful ideas, feedback, and opportunities to collaborate.',email:'Send an email',footer:'Independent ideas. Useful products. Redro identity.',storeNote:'Explore the apps and tools I build under the Redro name.',signature:'INDEPENDENT BY NATURE. REDRO BY DESIGN.'}
+import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ExternalLink, GitBranch, Mail } from "lucide-react";
+
+const storeUrl = "https://redro-store-app.vercel.app/";
+const githubUrl = "https://github.com/mhamedshasho";
+const emailUrl = "mailto:mhamedshasho2010@gmail.com";
+
+const capabilities = [
+  {
+    number: "01",
+    title: "تطوير البرمجيات",
+    body: "تطبيقات ومواقع وأدوات رقمية تبدأ من مشكلة حقيقية وتنتهي بتجربة واضحة وسريعة.",
+  },
+  {
+    number: "02",
+    title: "هندسة المنتجات",
+    body: "من الفكرة والهيكل إلى الواجهة والتجربة، مع اهتمام بالتفاصيل التي تجعل المنتج قابلًا للاستخدام فعلًا.",
+  },
+  {
+    number: "03",
+    title: "التصميم والإنتاج",
+    body: "تجهيز ملفات الطباعة والتغليف والقص باستخدام أدوات متخصصة، مع عقلية رقمية تهتم بالدقة.",
+  },
+];
+
+const stack = ["HTML", "CSS", "JavaScript", "React", "C++", "Git & GitHub", "Linux", "UI / UX", "CorelDRAW", "EngView", "Packmage"];
+
+export default function App() {
+  return (
+    <main className="site-shell" dir="rtl">
+      <nav className="topbar" aria-label="التنقل الرئيسي">
+        <a className="brand" href="#top" aria-label="Redro الصفحة الرئيسية">
+          <span className="brand-mark">R<span>.</span></span>
+          <span className="brand-name">REDRO</span>
+        </a>
+        <div className="nav-links">
+          <a href="#about">عنّي</a>
+          <a href="#work">ما أبنيه</a>
+          <a href="#contact">تواصل</a>
+        </div>
+        <a className="language-switch" href="#english">EN <ArrowUpLeft size={14} /></a>
+      </nav>
+
+      <section className="hero section-pad" id="top">
+        <div className="hero-grid">
+          <div className="hero-intro">
+            <div className="eyebrow"><span className="eyebrow-dot" /> مطوّر مستقل ومؤسس Redro</div>
+            <h1>أبني التقنية<br /><em>بفكرة وهوية.</em></h1>
+            <p className="hero-copy">أنا محمد شاشو، مطوّر سوري مستقل وطالب تقنيات حاسوب. أحوّل الأفكار الواضحة إلى تطبيقات وأدوات رقمية تستحق الاستخدام.</p>
+            <div className="hero-actions">
+              <a className="button button-solid" href={storeUrl} target="_blank" rel="noreferrer">استكشف Redro Store <ArrowUpLeft size={18} /></a>
+              <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer">حساب GitHub <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+          <div className="hero-side">
+            <div className="hero-orbit" aria-hidden="true"><span>R.</span><div className="orbit-line orbit-one" /><div className="orbit-line orbit-two" /></div>
+            <p className="side-note">أتعلم، أبني،<br />وأطوّر باستمرار.</p>
+            <div className="location-note"><span>سوريا</span><span className="line" /><span>مطور مستقل</span></div>
+          </div>
+        </div>
+        <div className="hero-footer"><span>01 / 05</span><span className="scroll-cue">مرّر لاكتشاف القصة <ArrowDownLeft size={16} /></span><span>REDRO / STUDIO</span></div>
+      </section>
+
+      <section className="about section-pad section-paper" id="about">
+        <div className="section-label"><span>01 — وراء Redro</span><span>قصة مستمرة</span></div>
+        <div className="about-grid">
+          <div><h2>من شغف<br />بالتقنية إلى<br /><span>منتجات يستخدمها الناس.</span></h2></div>
+          <div className="about-copy"><p className="lead">Redro مساحة أعمل من خلالها على تحويل الأفكار إلى تطبيقات وأدوات رقمية عملية.</p><p>أتعامل مع كل مشروع كفرصة للتعلّم والتحسين، مع اهتمام خاص بالتفاصيل وسهولة الاستخدام والاستقلالية التقنية. لا أبحث عن التعقيد؛ أبحث عن فكرة واضحة ومنتج يعرف لماذا وُجد.</p><div className="signature"><span className="signature-line" /><span>MHAMED SHASHO<br /><small>FOUNDER OF REDRO</small></span></div></div>
+        </div>
+      </section>
+
+      <section className="work section-pad" id="work">
+        <div className="section-label"><span>02 — النظام الذي أبنيه</span><span>منتجات وأدوات</span></div>
+        <div className="work-heading"><h2>أفكار تتحول<br /><span>إلى تجارب حقيقية.</span></h2><p>أبني تحت اسم Redro أشياء صغيرة، مفيدة، ومصممة لتكبر مع الوقت.</p></div>
+        <a className="store-card" href={storeUrl} target="_blank" rel="noreferrer">
+          <div className="store-card-top"><span>REDRO STORE</span><span className="card-arrow"><ArrowUpLeft size={22} /></span></div>
+          <div className="store-card-main"><div className="store-emblem">R.</div><div><h3>أول محطة في<br />النظام.</h3><p>اكتشف التطبيقات والأدوات التي أبنيها تحت اسم Redro.</p></div></div>
+          <div className="store-card-bottom"><span>زيارة المتجر</span><span>redro-store-app.vercel.app</span></div>
+        </a>
+      </section>
+
+      <section className="capabilities section-pad section-lime">
+        <div className="section-label dark-label"><span>03 — كيف أعمل</span><span>وضوح قبل كل شيء</span></div>
+        <div className="capability-list">{capabilities.map((item) => <article className="capability" key={item.number}><span className="cap-number">{item.number}</span><h3>{item.title}</h3><p>{item.body}</p><ArrowUpLeft className="cap-arrow" size={22} /></article>)}</div>
+      </section>
+
+      <section className="stack section-pad" id="stack">
+        <div className="section-label"><span>04 — الأدوات</span><span>ما أستخدمه وأستكشفه</span></div>
+        <div className="stack-grid"><h2>الأدوات تتغير.<br /><span>حبّ البناء ثابت.</span></h2><div className="tags">{stack.map((item) => <span key={item} className="tag">{item}</span>)}</div></div>
+      </section>
+
+      <section className="contact section-pad section-paper" id="contact">
+        <div className="contact-inner"><div className="section-label"><span>05 — لنبدأ</span><span>متاح للأفكار الجادة</span></div><h2>لديك فكرة<br /><span>تستحق التنفيذ؟</span></h2><p>أرحب بالأفكار الجادة، الملاحظات، وفرص التعاون التقني.</p><div className="contact-actions"><a className="button button-dark" href={emailUrl}><Mail size={18} /> راسلني</a><a className="button button-outline" href={githubUrl} target="_blank" rel="noreferrer"><GitBranch size={18} /> GitHub</a></div></div><div className="contact-mark" aria-hidden="true">R<span>.</span></div>
+      </section>
+
+      <footer className="footer section-pad"><div className="footer-brand"><span className="brand-mark">R<span>.</span></span><span>استقلالية بالتوجه.<br />Redro بالتصميم.</span></div><div className="footer-links"><a href={emailUrl}>البريد الإلكتروني</a><a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a><a href="#top">العودة للأعلى <ArrowUpLeft size={15} /></a></div><div className="footer-meta">© 2025 REDRO<br />صنع في سوريا</div></footer>
+    </main>
+  );
 }
-const skills=['HTML','CSS','JavaScript','React','C++' ,'Git','Linux','UI / UX','CorelDRAW','EngView','Packmage']
-function App(){
- const [lang,setLang]=useState('ar'),[menu,setMenu]=useState(false),t=content[lang],ar=lang==='ar'
- useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';document.title=ar?'محمد شاشو | Redro — مطوّر سوري مستقل':'Mhamed Shasho | Redro — Independent Developer'},[lang,ar])
- useEffect(()=>{const nodes=[...document.querySelectorAll('[data-reveal]')];if(!('IntersectionObserver'in window)){nodes.forEach(n=>n.classList.add('visible'));return}const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ob.unobserve(e.target)}}),{threshold:.12});nodes.forEach(n=>ob.observe(n));return()=>ob.disconnect()},[])
- return <div className="site-shell"><div className="ambient ambient-a"/><div className="ambient ambient-b"/>
- <header className="header"><div className="container header-inner"><a className="brand" href="#home"><img src={logo} alt=""/><span>REDRO<span className="brand-dot">.</span></span></a><nav className={menu?'navigation open':'navigation'}><a href="#about" onClick={()=>setMenu(false)}>{t.about}</a><a href="#redro" onClick={()=>setMenu(false)}>{t.brand}</a><a href="#contact" onClick={()=>setMenu(false)}>{t.contact}</a></nav><div className="header-actions"><button className="language" onClick={()=>setLang(ar?'en':'ar')}><Globe2 size={16}/>{ar?'EN':'عربي'}</button><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X/>:<Menu/>}</button></div></div></header>
- <main><section className="hero container" id="home"><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-mark"/>{t.role}</div><h1>{t.title}<br/><span>{t.accent}</span></h1><p className="hero-intro">{t.intro}</p><div className="hero-actions"><a className="button primary" href="https://redro-store-app.vercel.app/" target="_blank" rel="noreferrer">{t.store}<ArrowUpRight size={18}/></a><a className="button secondary facebook-button" href="https://www.facebook.com/share/1GaH3b9ckU/" target="_blank" rel="noopener noreferrer"><Facebook size={17}/>{t.facebook}<ArrowUpRight size={15}/></a></div><div className="hero-foot"><span className="status-dot"/><span>{t.status}</span><i/><span>{t.place}</span></div></div>
- <div className="hero-visual"><div className="visual-grid"/><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="logo-aura"/><div className="logo-stage"><div className="logo-depth"/><img src={logo} alt="Redro logo"/></div><div className="visual-label label-top"><Sparkles size={14}/>CREATE WITH PURPOSE</div><div className="visual-label label-bottom"><Code2 size={15}/>REDRO / STUDIO</div><div className="visual-index">01 <span>—</span> DIGITAL CRAFT</div></div><a className="scroll-cue" href="#about">{t.scroll}<ChevronDown size={16}/></a></section>
- <div className="ticker"><div className="ticker-track"><span>{t.signature}</span><b>✳</b><span>MUHAMMAD SHASHO</span><b>✳</b><span>REDRO DIGITAL</span><b>✳</b><span>{t.signature}</span><b>✳</b></div></div>
- <section className="section container about" id="about" data-reveal><div className="section-side"><span className="section-number">01 /</span><span className="section-label">{t.aboutLabel}</span></div><div className="about-content"><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p><div className="about-signature"><span className="signature-line"/>Mhamed Shasho<small>FOUNDER OF REDRO</small></div></div></section>
- <section className="redro-band" id="redro" data-reveal><div className="container redro-inner"><div className="redro-mark"><img src={logo} alt=""/></div><div className="redro-copy"><span className="section-label">THE REDRO ECOSYSTEM</span><h2>REDRO<span>.</span></h2><p>{t.storeNote}</p></div><a className="round-link" href="https://redro-store-app.vercel.app/" target="_blank" rel="noreferrer" aria-label={t.store}><ArrowUpRight size={24}/></a><div className="redro-watermark">R.</div></div></section>
- <section className="section container focus" data-reveal><div className="section-heading"><div className="section-side"><span className="section-number">02 /</span><span className="section-label">{t.focusLabel}</span></div><h2>{t.focusTitle}</h2></div><div className="focus-grid"><article className="focus-card"><span className="focus-icon"><Code2 size={22}/></span><span className="focus-index">01</span><h3>{t.f1}</h3><p>{t.d1}</p></article><article className="focus-card"><span className="focus-icon"><Cpu size={22}/></span><span className="focus-index">02</span><h3>{t.f2}</h3><p>{t.d2}</p></article><article className="focus-card"><span className="focus-icon"><Layers3 size={22}/></span><span className="focus-index">03</span><h3>{t.f3}</h3><p>{t.d3}</p></article></div></section>
- <section className="skills-section container" data-reveal><div className="skills-heading"><MonitorSmartphone size={19}/><span>{t.skills}</span></div><div className="skills-list">{skills.map(x=><span key={x}>{x}</span>)}</div></section>
- <section className="contact-section container" id="contact" data-reveal><div className="contact-card"><div className="contact-orb">R.</div><div className="contact-copy"><span className="section-label">{t.contactLabel}</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><div className="contact-actions"><a className="button primary" href="mailto:mhamedshasho2010@gmail.com"><Mail size={17}/>{t.email}<ArrowUpRight size={17}/></a><a className="social-link facebook-social" href="https://www.facebook.com/share/1GaH3b9ckU/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook size={19}/></a></div></div></section></main>
- <footer className="footer"><div className="container footer-inner"><a className="brand" href="#home"><img src={logo} alt=""/><span>REDRO<span className="brand-dot">.</span></span></a><span>{t.footer}</span><span>© {new Date().getFullYear()} Mhamed Shasho</span></div></footer></div>
-}
-export default App

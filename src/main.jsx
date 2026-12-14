@@ -19,7 +19,7 @@ class AppErrorBoundary extends React.Component {
 
   render() {
     if (this.state.failed) {
-      return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:24,background:'#09090c',color:'#f6f5f6',fontFamily:'Arial,sans-serif',textAlign:'center'}}><div><div style={{fontSize:42,fontWeight:900,color:'#f04452'}}>REDRO.</div><h1>حدث خطأ أثناء تشغيل الصفحة</h1><p style={{color:'#aaa7b2'}}>تم إيقاف الجزء المتعطل بدلاً من عرض صفحة فارغة. حدّث الصفحة بعد قليل.</p><button onClick={()=>window.location.reload()} style={{padding:'12px 20px',border:0,borderRadius:10,background:'#f04452',color:'#fff',fontWeight:700}}>إعادة تحميل الصفحة</button></div></main>
+      return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:24,background:'#111111',color:'#f3eee5',fontFamily:'Arial,sans-serif',textAlign:'center'}}><div><div style={{fontSize:42,fontWeight:900,color:'#e5484d'}}>REDRO.</div><h1>حدث خطأ أثناء تشغيل الصفحة</h1><p style={{color:'#aaa296'}}>تم إيقاف الجزء المتعطل بدلاً من عرض صفحة فارغة. حدّث الصفحة بعد قليل.</p><button onClick={()=>window.location.reload()} style={{padding:'12px 20px',border:0,background:'#e5484d',color:'#111111',fontWeight:700}}>إعادة تحميل الصفحة</button></div></main>
     }
     return this.props.children
   }
