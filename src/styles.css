@@ -75,7 +75,7 @@ h2 { font-size:clamp(42px,5.2vw,78px); line-height:1.15; letter-spacing:-.065em;
 .topbar-tools { display:flex; align-items:center; gap:10px; direction:ltr; }
 .icon-button,.theme-toggle { border:1px solid var(--hairline); background:rgba(255,255,255,.035); color:var(--text); min-height:42px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:0 13px; cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
 .icon-button:hover,.theme-toggle:hover { border-color:var(--red); background:rgba(201,64,70,.1); transform:translateY(-2px); }
-.menu-trigger { direction:rtl; font:500 12px/1 inherit; }
+.menu-trigger { direction:rtl; font:500 12px/1 'IBM Plex Sans Arabic',sans-serif; }
 .theme-toggle { direction:ltr; min-width:86px; font:600 11px/1 Arial,sans-serif; letter-spacing:.05em; }
 .sidebar-scrim { position:fixed; inset:0; z-index:20; background:rgba(5,5,5,.48); opacity:0; visibility:hidden; backdrop-filter:blur(3px); transition:opacity .35s ease,visibility .35s ease; }
 .sidebar-scrim.is-open { opacity:1; visibility:visible; }
@@ -110,9 +110,8 @@ h2 { font-size:clamp(42px,5.2vw,78px); line-height:1.15; letter-spacing:-.065em;
 .project-category { margin-top:8px; color:#aaa197; font-size:11px; white-space:nowrap; }
 .project-expand { display:grid; place-items:center; width:34px; height:34px; margin-top:18px; border:1px solid rgba(255,255,255,.18); border-radius:50%; color:#e9a09a; transition:transform .35s ease,background .35s ease; }
 .project-card.is-expanded .project-expand { transform:rotate(45deg); background:var(--red); color:#171615; }
-.project-card-details { display:grid; grid-template-rows:0fr; opacity:0; padding:0 22px; transition:grid-template-rows .6s ease,opacity .35s ease,padding .45s ease; }
-.project-card-details p,.project-card-details a { min-height:0; overflow:hidden; }
-.project-card.is-expanded .project-card-details { grid-template-rows:auto auto auto; opacity:1; padding:0 22px 24px; }
+.project-card-details { max-height:0; opacity:0; overflow:hidden; padding:0 22px; transition:max-height .65s cubic-bezier(.2,.85,.2,1),opacity .35s ease,padding .45s ease; }
+.project-card.is-expanded .project-card-details { max-height:250px; opacity:1; padding:0 22px 24px; }
 .project-card-details p { max-width:440px; color:#e8dfd3; font-size:14px; line-height:1.9; }
 .project-card-details .project-detail-copy { margin-top:9px; color:#aaa197; font-size:12px; }
 .project-card-details a { display:flex; align-items:center; gap:8px; width:max-content; margin-top:17px; color:#f18b83; font-size:12px; font-weight:700; }
