@@ -85,3 +85,4 @@ function App() {
 function PageIntro({eyebrow,title,lead,image,imageAlt="صورة توضيحية",children}) {
  return <section className="visual-inner-page section-pad"><div className="visual-page-heading"><span className="visual-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{lead}</p></div>{image&&<div className="visual-inner-image"><img src={image} alt={imageAlt} loading="lazy"/></div>}<div className="visual-inner-content">{children}</div></section>;
 }
+export default App;
