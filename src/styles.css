@@ -362,3 +362,16 @@ html { scroll-padding-top: 92px; }
 
 /* Project page sharing action */
 .visual-share-button{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:11px 14px;border:1px solid var(--hairline);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:11px;cursor:pointer;transition:background .2s,border-color .2s}.visual-share-button:hover{border-color:var(--red-soft);background:rgba(201,64,70,.08)}.visual-share-button svg{color:var(--red-soft)}
+
+/* Contact actions and clearer command-palette feedback */
+.visual-copy-email{display:inline-flex;align-items:center;justify-content:center;gap:10px;justify-self:start;margin:-2px 0 8px 0;padding:11px 15px;border:1px solid var(--hairline);border-radius:10px;background:rgba(201,64,70,.07);color:var(--text);font:inherit;font-size:11px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.visual-copy-email:hover{background:rgba(201,64,70,.13);border-color:var(--red-soft);transform:translateY(-1px)}
+.visual-copy-email svg{color:var(--red-soft)}
+.command-label{display:flex;align-items:center;justify-content:space-between}
+.command-label small{color:var(--muted);font:11px Arial}
+.command-empty{display:grid;justify-items:center;gap:10px;padding:32px 15px;color:var(--muted);text-align:center}
+.command-empty svg{color:var(--red-soft)}
+.command-empty b{color:var(--text);font-size:13px}
+.command-empty span{font-size:11px}
+@media(max-width:600px){.visual-copy-email{width:100%;justify-self:stretch}.visual-contact-panel>a{min-width:0}.visual-contact-panel b{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.visual-copy-email{transition:none}}
