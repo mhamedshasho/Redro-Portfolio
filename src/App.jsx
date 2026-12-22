@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, GitBranch, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, GitBranch, Mail, Menu, X, Sun, Moon, ChevronLeft } from "lucide-react";
 
 const storeUrl = "https://redro-store-app.vercel.app/";
 const githubUrl = "https://github.com/mhamedshasho";
@@ -25,6 +25,13 @@ const capabilities = [
 
 const stack = ["HTML", "CSS", "JavaScript", "React", "C++", "Git & GitHub", "Linux", "UI / UX", "CorelDRAW", "EngView", "Packmage"];
 
+const projects = [
+  { id: "store", number: "01", title: "Redro Store", category: "منصة تطبيقات وأدوات", description: "مساحة تجمع التطبيقات والأدوات التي تُبنى تحت هوية Redro.", detail: "واجهة متجر رقمية للوصول إلى منتجات Redro ومشاريعه.", href: storeUrl, action: "زيارة المتجر", accent: "redro" },
+  { id: "os", number: "02", title: "Redro OS", category: "نظام تشغيل", description: "مشروع توزيعة Linux سورية يركّز على سهولة الاستخدام وهوية Redro.", detail: "تطوير تجربة سطح مكتب مبنية على Arch Linux، مع اهتمام بالمستخدمين القادمين من Windows.", href: "https://github.com/mhamedshasho/Redro-os-", action: "مستودع المشروع", accent: "os" },
+  { id: "cash", number: "03", title: "Aleppo Center Cash", category: "إدارة ومحاسبة", description: "برنامج لإدارة العمل اليومي والفواتير ومساحات العمل المشتركة.", detail: "منتج عملي موجّه لتنظيم العمليات اليومية ومتابعة الفواتير.", href: "#contact", action: "استفسر عن المشروع", accent: "cash" },
+  { id: "connect", number: "04", title: "Redro Connect", category: "أدوات اتصال", description: "مشروع يهدف إلى ربط الهاتف بالحاسوب ضمن تجربة استخدام واضحة.", detail: "أداة مستقلة ضمن منظومة Redro.", href: "https://github.com/mhamedshasho", action: "المزيد من المشاريع", accent: "connect" },
+];
+
 const pricing = [
   { number: "01", title: "موقع شخصي", price: "$15", note: "هوية واضحة وحضور رقمي يعبّر عنك.", items: ["صفحة تعريفية متجاوبة", "تصميم مخصص وبسيط", "روابط التواصل الأساسية"] },
   { number: "02", title: "تطبيق معهد", price: "$30", note: "بداية عملية لمعهد يريد تنظيم حضوره الرقمي.", items: ["واجهة متجاوبة للمعهد", "صفحات الخدمات والمعلومات", "تجربة استخدام مرتبة وواضحة"] },
@@ -32,6 +39,17 @@ const pricing = [
 ];
 
 export default function App() {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("redro-portfolio-theme") || "dark"; } catch { return "dark"; }
+  });
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [expandedProject, setExpandedProject] = useState("store");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("redro-portfolio-theme", theme); } catch {}
+  }, [theme]);
+
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
     const observer = new IntersectionObserver((entries) => {
@@ -47,19 +65,29 @@ export default function App() {
   }, []);
 
   return (
-    <main className="site-shell" dir="rtl">
+    <main className="site-shell" dir="rtl" data-theme={theme}>
+      <div className={`sidebar-scrim ${sidebarOpen ? "is-open" : ""}`} onClick={() => setSidebarOpen(false)} />
+      <aside className={`glass-sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label="القائمة الجانبية">
+        <div className="sidebar-head">
+          <a className="brand" href="#top" onClick={() => setSidebarOpen(false)}><span className="brand-mark">R<span>.</span></span><span className="brand-name">REDRO</span></a>
+          <button className="icon-button sidebar-close" aria-label="إغلاق القائمة" onClick={() => setSidebarOpen(false)}><X size={19} /></button>
+        </div>
+        <div className="sidebar-profile"><span className="profile-orb">R.</span><div><strong>محمد شاشو</strong><small>مؤسس Redro · سوريا</small></div></div>
+        <span className="sidebar-caption">استكشف الموقع</span>
+        <nav className="sidebar-nav">
+          {[["top","الرئيسية"],["about","عنّي"],["work","المشاريع"],["pricing","الأسعار"],["stack","الأدوات"],["contact","تواصل"]].map(([href,label],i) => <a href={`#${href}`} key={href} onClick={() => setSidebarOpen(false)}><span className="sidebar-index">0{i+1}</span>{label}<ChevronLeft size={15} /></a>)}
+        </nav>
+        <div className="sidebar-bottom"><span className="sidebar-status" /> متاح للأفكار والتعاون</div>
+      </aside>
       <nav className="topbar" aria-label="التنقل الرئيسي">
         <a className="brand" href="#top" aria-label="Redro الصفحة الرئيسية">
           <span className="brand-mark">R<span>.</span></span>
           <span className="brand-name">REDRO</span>
         </a>
-        <div className="nav-links">
-          <a href="#about">عنّي</a>
-          <a href="#work">ما أبنيه</a>
-          <a href="#pricing">الأسعار</a>
-          <a href="#contact">تواصل</a>
+        <div className="topbar-tools">
+          <button className="icon-button menu-trigger" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة"><Menu size={20} /><span>القائمة</span></button>
+          <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"} title={theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "Light" : "Dark"}</span></button>
         </div>
-        <a className="language-switch" href="#english">EN <ArrowUpLeft size={14} /></a>
       </nav>
 
       <section className="hero section-pad" id="top">
@@ -93,11 +121,14 @@ export default function App() {
       <section className="work section-pad reveal" id="work">
         <div className="section-label"><span>02 — النظام الذي أبنيه</span><span>منتجات وأدوات</span></div>
         <div className="work-heading"><h2>أفكار تتحول<br /><span>إلى تجارب حقيقية.</span></h2><p>أبني تحت اسم Redro أشياء صغيرة، مفيدة، ومصممة لتكبر مع الوقت.</p></div>
-        <a className="store-card" href={storeUrl} target="_blank" rel="noreferrer">
-          <div className="store-card-top"><span>REDRO STORE</span><span className="card-arrow"><ArrowUpLeft size={22} /></span></div>
-          <div className="store-card-main"><div className="store-emblem">R.</div><div><h3>أول محطة في<br />النظام.</h3><p>اكتشف التطبيقات والأدوات التي أبنيها تحت اسم Redro.</p></div></div>
-          <div className="store-card-bottom"><span>زيارة المتجر</span><span>redro-store-app.vercel.app</span></div>
-        </a>
+        <div className="project-showcase" aria-label="مشاريع Redro">
+          {projects.map((project) => <article className={`project-card ${expandedProject === project.id ? "is-expanded" : ""} project-${project.accent}`} key={project.id}>
+            <button className="project-card-trigger" onClick={() => setExpandedProject(expandedProject === project.id ? "" : project.id)} aria-expanded={expandedProject === project.id}>
+              <span className="project-number">{project.number} / 04</span><span className="project-symbol">{project.accent === "os" ? "OS" : project.accent === "cash" ? "AC" : project.accent === "connect" ? "↗" : "R."}</span><span className="project-card-title">{project.title}</span><span className="project-category">{project.category}</span><span className="project-expand">{expandedProject === project.id ? <X size={17} /> : <ArrowUpLeft size={19} />}</span>
+            </button>
+            <div className="project-card-details"><p>{project.description}</p><p className="project-detail-copy">{project.detail}</p><a href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined}>{project.action}<ArrowUpLeft size={16} /></a></div>
+          </article>)}
+        </div>
       </section>
 
       <section className="process section-pad reveal">
