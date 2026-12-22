@@ -406,3 +406,9 @@ html { scroll-padding-top: 92px; }
 .privacy-disclaimer{margin-top:22px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.035);font-size:11px}
 @media(max-width:760px){.privacy-layout{grid-template-columns:1fr;gap:16px}.privacy-index{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.privacy-index>.visual-eyebrow{grid-column:1/-1}.privacy-brand-panel{align-items:flex-start}.privacy-brand-panel img{width:76px;height:76px}.privacy-contact{align-items:flex-start;flex-direction:column}.privacy-contact b{overflow-wrap:anywhere}}
 @media(max-width:420px){.privacy-index{grid-template-columns:1fr}.privacy-brand-panel{gap:14px;padding:16px}}
+
+.privacy-standalone-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);color:var(--text)}
+.privacy-standalone-link>span{display:grid;gap:4px}.privacy-standalone-link b{font-size:13px}.privacy-standalone-link small{color:var(--muted);font-size:11px;line-height:1.8}.privacy-standalone-link>svg{flex:none;color:var(--red-soft)}
+.privacy-standalone-link:hover{border-color:var(--red-soft);background:rgba(201,64,70,.06)}
+.site-shell[data-theme="light"] .privacy-standalone-link{background:#fffdfa;color:#24211e;border-color:rgba(31,29,26,.14)}
+.site-shell[data-theme="light"] .privacy-standalone-link small{color:#716b62}
