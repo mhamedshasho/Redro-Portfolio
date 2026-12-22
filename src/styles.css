@@ -437,16 +437,13 @@ html { scroll-padding-top: 92px; }
 @media(max-width:600px){.insights-grid{grid-template-columns:1fr;gap:13px}.insight-cover{min-height:132px}.insight-card-body{padding:16px}.insight-card-body h2{font-size:18px}.insights-intro{padding:16px}.insights-topics{padding:16px}}
 @media(min-width:1200px){.insights-grid{gap:22px}.insight-cover{min-height:205px}.insight-card-body{padding:22px}}
 
-/* Redro liquid page transitions — restrained, responsive, accessible */
-.liquid-transition-layer{position:fixed;z-index:9999;inset:0;pointer-events:none;visibility:hidden;overflow:hidden}
-.liquid-transition-layer::before,.liquid-transition-layer::after{content:"";position:absolute;inset:-18%;background:radial-gradient(ellipse at 48% 52%,rgba(224,54,64,.94) 0 22%,rgba(154,24,34,.98) 48%,#111 76%);transform:translate3d(0,115%,0) scaleX(.72);border-radius:46% 54% 38% 62% / 45% 38% 62% 55%;filter:blur(1px)}
-.liquid-transition-layer::after{background:radial-gradient(ellipse at 55% 45%,rgba(255,112,115,.72),rgba(139,19,29,.94) 48%,#111 78%);transform:translate3d(0,125%,0) scaleX(.9);border-radius:58% 42% 55% 45% / 52% 58% 42% 48%}
-.is-page-transitioning .liquid-transition-layer{visibility:visible}
-.is-page-transitioning .liquid-transition-layer::before{animation:redro-liquid-wipe .62s cubic-bezier(.76,0,.18,1) both}
-.is-page-transitioning .liquid-transition-layer::after{animation:redro-liquid-wave .62s cubic-bezier(.76,0,.18,1) both}
-.is-page-transitioning .visual-page-content{animation:redro-content-arrive .48s cubic-bezier(.2,.7,.2,1) both}
-@keyframes redro-liquid-wipe{0%{transform:translate3d(0,115%,0) scaleX(.72)}42%{transform:translate3d(0,0,0) scaleX(1.12)}70%{transform:translate3d(0,-4%,0) scaleX(1.04)}100%{transform:translate3d(0,-125%,0) scaleX(.92)}}
-@keyframes redro-liquid-wave{0%{transform:translate3d(0,125%,0) scaleX(.9)}38%{transform:translate3d(0,4%,0) scaleX(.86)}68%{transform:translate3d(0,-8%,0) scaleX(1.12)}100%{transform:translate3d(0,-135%,0) scaleX(1)}}
-@keyframes redro-content-arrive{0%{opacity:.35;transform:translateY(13px) scale(.992);filter:blur(3px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@media(max-width:600px){.liquid-transition-layer::before,.liquid-transition-layer::after{inset:-28%;filter:blur(2px)}}
-@media(prefers-reduced-motion:reduce){.is-page-transitioning .liquid-transition-layer::before,.is-page-transitioning .liquid-transition-layer::after,.is-page-transitioning .visual-page-content{animation:none!important}.liquid-transition-layer{display:none}}
+/* Redro refined page transition — subtle, fast, and accessible */
+.visual-page-content{transform-origin:50% 20%}
+.is-page-transitioning .visual-page-content{animation:redro-page-enter .28s cubic-bezier(.2,.75,.25,1) both}
+@keyframes redro-page-enter{
+  from{opacity:.55;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .is-page-transitioning .visual-page-content{animation:none!important}
+}
