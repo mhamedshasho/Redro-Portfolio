@@ -43,7 +43,8 @@ function App() {
  const [showTop,setShowTop]=useState(false);
  const [shareState,setShareState]=useState("idle");
  const [emailCopyState,setEmailCopyState]=useState("idle");
- const navigate=(url)=>{window.history.pushState({}, "", url);setPath(url.replace(/\/$/,"")||"/");setSidebarOpen(false);setCommandOpen(false);setQuery("");window.scrollTo({top:0,behavior:"smooth"});};
+ const [isPageTransitioning,setIsPageTransitioning]=useState(false);
+ const navigate=(url)=>{const next=url.replace(/\/$/,"")||"/";if(next===path)return;setIsPageTransitioning(true);window.history.pushState({}, "", url);setPath(next);setSidebarOpen(false);setCommandOpen(false);setQuery("");window.scrollTo({top:0,behavior:"instant"});window.setTimeout(()=>setIsPageTransitioning(false),620);};
  useEffect(()=>{const pop=()=>{setPath(window.location.pathname.replace(/\/$/,"")||"/");setSidebarOpen(false)};window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#111111":"#f1eee8");try{localStorage.setItem("redro-portfolio-theme",theme)}catch{}},[theme]);
  useEffect(()=>{
@@ -124,8 +125,8 @@ function App() {
  } else {
   content=<PageIntro eyebrow="404 / NOT FOUND" title={<>هذه الصفحة<br/><em>غير موجودة.</em></>} lead="قد يكون الرابط قديماً أو تمت كتابة العنوان بشكل غير صحيح.">{link("/",<>العودة للرئيسية <ArrowUpLeft size={17}/></>,"button button-solid")}</PageIntro>;
  }
- return <main className="site-shell" dir="rtl" data-theme={theme}>
-  <div className="scroll-progress"/><div className={`sidebar-scrim ${sidebarOpen?"is-open":""}`} onClick={()=>setSidebarOpen(false)}/>
+ return <main className={`site-shell${isPageTransitioning?" is-page-transitioning":""}`} dir="rtl" data-theme={theme} aria-busy={isPageTransitioning}>
+  <div className="liquid-transition-layer" aria-hidden="true"/><div className="scroll-progress"/><div className={`sidebar-scrim ${sidebarOpen?"is-open":""}`} onClick={()=>setSidebarOpen(false)}/>
   <aside className={`glass-sidebar ${sidebarOpen?"is-open":""}`} aria-label="القائمة الجانبية" aria-hidden={!sidebarOpen}><div className="sidebar-head"><a className="brand" href="/" onClick={e=>go(e,"/")}><img className="brand-logo" src={redroLogo} alt="Redro" onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src="https://raw.githubusercontent.com/mhamedshasho/Redro-os-/refs/heads/main/assets/images/logo%20for%20start.png"}}/><span className="brand-name">REDRO</span></a><button className="icon-button sidebar-close" onClick={()=>setSidebarOpen(false)} aria-label="إغلاق القائمة"><X size={19}/></button></div><div className="sidebar-profile"><span className="profile-orb">R.</span><div><strong>محمد شاشو</strong><small>مؤسس Redro · سوريا</small></div></div><span className="sidebar-caption">استكشف الموقع</span><nav className="sidebar-nav">{nav.map(([url,label],i)=><a key={url} className={path===url||(url==="/projects"&&path.startsWith("/projects/"))?"is-active":""} href={url} onClick={e=>go(e,url)}><span className="sidebar-index">{String(i+1).padStart(2,"0")}</span>{label}<ChevronLeft size={15}/></a>)}</nav><div className="sidebar-bottom"><span className="sidebar-status"/> متاح للأفكار والتعاون</div></aside>
   <nav className="topbar" aria-label="التنقل الرئيسي"><a className="brand" href="/" onClick={e=>go(e,"/")}><img className="brand-logo" src={redroLogo} alt="Redro"/><span className="brand-name">REDRO</span></a><div className="topbar-tools"><button className="icon-button menu-trigger" onClick={()=>setSidebarOpen(true)} aria-label="فتح القائمة"><Menu size={20}/><span>القائمة</span></button><button className="command-trigger" onClick={()=>setCommandOpen(true)}><Search size={16}/><span>بحث سريع</span><kbd>⌘ K</kbd></button><button className="theme-toggle" onClick={()=>setTheme(theme==="dark"?"light":"dark")} aria-label="تبديل المظهر">{theme==="dark"?<Sun size={17}/>:<Moon size={17}/>}<span>{theme==="dark"?"Light":"Dark"}</span></button></div></nav>
   <div className="visual-page-content" key={path}>{content}</div>
