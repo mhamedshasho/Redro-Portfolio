@@ -4,6 +4,7 @@ import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ArrowUp, GitBranch, Mail, Men
 const storeUrl = "https://redro-store-app.vercel.app/";
 const githubUrl = "https://github.com/mhamedshasho";
 const emailUrl = "mailto:mhamedshasho2010@gmail.com";
+const cashProjectImage = "https://raw.githubusercontent.com/mhamedshasho/Aleppo-center/main/logo.png";
 
 const capabilities = [
   {
@@ -29,7 +30,6 @@ const projects = [
   { id: "store", number: "01", title: "Redro Store", category: "منصة تطبيقات وأدوات", description: "مساحة تجمع التطبيقات والأدوات التي تُبنى تحت هوية Redro.", detail: "واجهة متجر رقمية للوصول إلى منتجات Redro ومشاريعه.", overview: "منصة مركزية لاستكشاف التطبيقات والأدوات التي تصدر ضمن منظومة Redro، مع تجربة واضحة للوصول إلى المنتجات.", focus: ["تنظيم المنتجات الرقمية", "تجربة تصفح مباشرة", "هوية موحدة لمنظومة Redro"], status: "قيد التطوير المستمر", href: storeUrl, action: "زيارة المتجر", accent: "redro" },
   { id: "os", number: "02", title: "Redro OS", category: "نظام تشغيل", description: "مشروع توزيعة Linux سورية يركّز على سهولة الاستخدام وهوية Redro.", detail: "تطوير تجربة سطح مكتب مبنية على Arch Linux، مع اهتمام بالمستخدمين القادمين من Windows.", overview: "توزيعة Linux بهوية سورية وتجربة مألوفة للمستخدمين الجدد على Linux، مع اعتماد Arch Linux أساساً للإصدارين.", focus: ["Arch Linux كأساس", "KDE Plasma وتجربة مألوفة", "نسخة Core ونسخة Core Light"], status: "قيد البناء", href: "https://github.com/mhamedshasho/Redro-os-", action: "مستودع المشروع", accent: "os" },
   { id: "cash", number: "03", title: "Aleppo Center Cash", category: "إدارة ومحاسبة", description: "برنامج لإدارة العمل اليومي والفواتير ومساحات العمل المشتركة.", detail: "منتج عملي موجّه لتنظيم العمليات اليومية ومتابعة الفواتير.", overview: "برنامج يساعد الأعمال الصغيرة على تنظيم الفواتير والعمليات اليومية، مع دعم مساحات العمل المشتركة بين أعضاء الفريق.", focus: ["إنشاء وإدارة الفواتير", "مساحات عمل مشتركة", "تنظيم العمليات اليومية"], status: "منتج قيد التطوير", href: "#contact", action: "استفسر عن المشروع", accent: "cash" },
-  { id: "connect", number: "04", title: "Redro Connect", category: "أدوات اتصال", description: "مشروع يهدف إلى ربط الهاتف بالحاسوب ضمن تجربة استخدام واضحة.", detail: "أداة مستقلة ضمن منظومة Redro.", overview: "فكرة أداة تربط الهاتف بالحاسوب لتسهيل التواصل بين الجهازين ضمن واجهة عملية وسهلة الاستخدام.", focus: ["ربط الهاتف بالحاسوب", "تجربة استخدام مباشرة", "تكامل ضمن منظومة Redro"], status: "مرحلة التخطيط والتطوير", href: "https://github.com/mhamedshasho", action: "المزيد من المشاريع", accent: "connect" },
 ];
 
 const pricing = [
@@ -193,7 +193,7 @@ export default function App() {
         <div className="project-showcase" aria-label="مشاريع Redro">
           {projects.map((project) => <article className={`project-card ${expandedProject === project.id ? "is-expanded" : ""} project-${project.accent}`} key={project.id}>
             <button className="project-card-trigger" onClick={() => setExpandedProject(expandedProject === project.id ? "" : project.id)} aria-expanded={expandedProject === project.id}>
-              <span className="project-number">{project.number} / 04</span><span className="project-symbol">{project.accent === "os" ? "OS" : project.accent === "cash" ? "AC" : project.accent === "connect" ? "↗" : "R."}</span><span className="project-card-title">{project.title}</span><span className="project-category">{project.category}</span><span className="project-expand">{expandedProject === project.id ? <X size={17} /> : <ArrowUpLeft size={19} />}</span>
+              <span className="project-number">{project.number} / 03</span><span className="project-symbol">{project.accent === "cash" ? <img src={cashProjectImage} alt="شعار Aleppo Center Cash" /> : project.accent === "os" ? "OS" : "R."}</span><span className="project-card-title">{project.title}</span><span className="project-category">{project.category}</span><span className="project-expand">{expandedProject === project.id ? <X size={17} /> : <ArrowUpLeft size={19} />}</span>
             </button>
             <div className="project-card-details"><p>{project.description}</p><p className="project-detail-copy">{project.detail}</p><button className="project-more" type="button" onClick={() => setDetailProject(project)}>التفاصيل <ArrowUpLeft size={15} /></button><a href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined}>{project.action}<ArrowUpLeft size={16} /></a></div>
           </article>)}
@@ -244,7 +244,7 @@ export default function App() {
       {detailProject && <div className="project-detail-overlay" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setDetailProject(null);}}>
         <section className="project-detail-modal" role="dialog" aria-modal="true" aria-labelledby="project-detail-title">
           <div className="project-detail-top"><span className="project-detail-kicker">REDRO / PROJECT FILE — {detailProject.number}</span><button type="button" className="icon-button project-detail-close" onClick={()=>setDetailProject(null)} aria-label="إغلاق التفاصيل"><X size={19}/></button></div>
-          <div className="project-detail-art"><span className={`project-detail-emblem project-${detailProject.accent}`}>{detailProject.accent==="os"?"OS":detailProject.accent==="cash"?"AC":detailProject.accent==="connect"?"↗":"R."}</span><span className="project-detail-watermark">REDRO</span></div>
+          <div className="project-detail-art">{detailProject.accent === "cash" ? <img className="project-detail-image" src={cashProjectImage} alt="شعار Aleppo Center Cash" /> : <span className={`project-detail-emblem project-${detailProject.accent}`}>{detailProject.accent==="os"?"OS":"R."}</span>}<span className="project-detail-watermark">REDRO</span></div>
           <span className="project-detail-category">{detailProject.category}</span><h2 id="project-detail-title">{detailProject.title}</h2><p className="project-detail-overview">{detailProject.overview}</p>
           <div className="project-detail-focus"><h3>محاور المشروع</h3>{detailProject.focus.map((item,index)=><div key={item}><span>0{index+1}</span>{item}</div>)}</div>
           <div className="project-detail-bottom"><span><i/> {detailProject.status}</span><a href={detailProject.href} target={detailProject.href.startsWith("http")?"_blank":undefined} rel={detailProject.href.startsWith("http")?"noreferrer":undefined}>{detailProject.action}<ArrowUpLeft size={16}/></a></div>
