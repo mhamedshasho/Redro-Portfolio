@@ -375,3 +375,34 @@ html { scroll-padding-top: 92px; }
 .command-empty span{font-size:11px}
 @media(max-width:600px){.visual-copy-email{width:100%;justify-self:stretch}.visual-contact-panel>a{min-width:0}.visual-contact-panel b{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.visual-copy-email{transition:none}}
+
+/* Redro privacy center — document-first UI, no decorative motion */
+.brand-logo{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#080808}
+.footer-logo{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#080808}
+.privacy-brand-panel{display:flex;align-items:center;gap:22px;padding:24px;margin:12px 0 20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,rgba(201,64,70,.12),rgba(255,255,255,.025))}
+.privacy-brand-panel img{width:104px;height:104px;object-fit:contain;border-radius:50%;background:#050505;flex:none}
+.privacy-brand-panel h2{font-size:clamp(24px,4vw,36px);margin:8px 0}
+.privacy-brand-panel p,.privacy-notice p,.privacy-articles p,.privacy-articles li,.privacy-disclaimer{color:var(--muted);font-size:13px;line-height:2.05}
+.privacy-notice{padding:18px 20px;margin-bottom:28px;border:1px solid rgba(201,64,70,.35);border-right:3px solid var(--red);border-radius:12px;background:rgba(201,64,70,.07)}
+.privacy-notice b{display:block;margin-bottom:6px;color:var(--text,#f3eee5);font-size:14px}
+.privacy-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.privacy-index{position:sticky;top:104px;display:grid;gap:4px;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}
+.privacy-index>.visual-eyebrow{margin:0 0 8px}
+.privacy-index a{display:flex;align-items:center;gap:10px;padding:9px 7px;border-radius:8px;color:var(--muted);font-size:11px}
+.privacy-index a:hover{background:rgba(201,64,70,.08);color:var(--red-soft)}
+.privacy-index a b{color:var(--red-soft);font:600 10px Arial}
+.privacy-articles{display:grid;gap:0;border-top:1px solid var(--line)}
+.privacy-articles section{scroll-margin-top:110px;padding:26px 4px;border-bottom:1px solid var(--line)}
+.privacy-articles section>span{color:var(--red-soft);font:600 10px Arial;letter-spacing:.08em}
+.privacy-articles h3{margin:9px 0 12px;font-size:20px}
+.privacy-articles p+p{margin-top:10px}
+.privacy-articles ul{margin:10px 0;padding-right:22px}
+.privacy-articles li{padding:3px 0}
+.privacy-contact{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.privacy-contact span{display:grid;gap:5px}
+.privacy-contact small{color:var(--muted);font-size:11px}
+.privacy-contact b{font-size:13px;direction:ltr;text-align:right}
+.privacy-contact a{display:inline-flex;align-items:center;gap:8px;color:var(--red-soft);font-size:12px;white-space:nowrap}
+.privacy-disclaimer{margin-top:22px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.035);font-size:11px}
+@media(max-width:760px){.privacy-layout{grid-template-columns:1fr;gap:16px}.privacy-index{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.privacy-index>.visual-eyebrow{grid-column:1/-1}.privacy-brand-panel{align-items:flex-start}.privacy-brand-panel img{width:76px;height:76px}.privacy-contact{align-items:flex-start;flex-direction:column}.privacy-contact b{overflow-wrap:anywhere}}
+@media(max-width:420px){.privacy-index{grid-template-columns:1fr}.privacy-brand-panel{gap:14px;padding:16px}}
