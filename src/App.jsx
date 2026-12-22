@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ArrowUp, GitBranch, Mail, Menu, X, Sun, Moon, ChevronLeft } from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ArrowUp, GitBranch, Mail, Menu, Search, X, Sun, Moon, ChevronLeft } from "lucide-react";
 
 const storeUrl = "https://redro-store-app.vercel.app/";
 const githubUrl = "https://github.com/mhamedshasho";
@@ -154,7 +154,7 @@ export default function App() {
         </a>
         <div className="topbar-tools">
           <button className="icon-button menu-trigger" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة" aria-expanded={sidebarOpen} aria-controls="redro-sidebar"><Menu size={20} /><span>القائمة</span></button>
-          <button className="command-trigger" onClick={() => setCommandOpen(true)} aria-label="فتح البحث السريع"><span>بحث سريع</span><kbd>⌘ K</kbd></button>
+          <button className="command-trigger" onClick={() => setCommandOpen(true)} aria-label="فتح البحث السريع" title="بحث سريع"><Search size={16} /><span>بحث سريع</span><kbd>⌘ K</kbd></button>
           <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"} title={theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "Light" : "Dark"}</span></button>
         </div>
       </nav>
