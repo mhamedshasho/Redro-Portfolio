@@ -359,3 +359,6 @@ html { scroll-padding-top: 92px; }
 .visual-external-links .button { display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
 .visual-pricing-note { margin-top:22px; padding:16px 18px; border-right:3px solid var(--red-soft); border-radius:8px; background:rgba(201,64,70,.07); color:var(--muted); font-size:12px; line-height:1.9; }
 @media(max-width:600px){.visual-external-links{flex-direction:column;align-items:stretch}.visual-external-links .button{justify-content:center}}
+
+/* Project page sharing action */
+.visual-share-button{display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:11px 14px;border:1px solid var(--hairline);border-radius:10px;background:transparent;color:var(--text);font:inherit;font-size:11px;cursor:pointer;transition:background .2s,border-color .2s}.visual-share-button:hover{border-color:var(--red-soft);background:rgba(201,64,70,.08)}.visual-share-button svg{color:var(--red-soft)}
