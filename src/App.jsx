@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ArrowUp, GitBranch, Mail, Menu, Search, X, Sun, Moon, ChevronLeft, Code2, Layers3, Monitor, ExternalLink, Share2, Check } from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ArrowUp, GitBranch, Mail, Menu, Search, X, Sun, Moon, ChevronLeft, Code2, Layers3, Monitor, ExternalLink, Share2, Check, Copy } from "lucide-react";
 
 const githubUrl = "https://github.com/mhamedshasho";
 const emailUrl = "mailto:mhamedshasho2010@gmail.com";
@@ -41,6 +41,7 @@ function App() {
  const [query,setQuery]=useState("");
  const [showTop,setShowTop]=useState(false);
  const [shareState,setShareState]=useState("idle");
+ const [emailCopyState,setEmailCopyState]=useState("idle");
  const navigate=(url)=>{window.history.pushState({}, "", url);setPath(url.replace(/\/$/,"")||"/");setSidebarOpen(false);setCommandOpen(false);setQuery("");window.scrollTo({top:0,behavior:"smooth"});};
  useEffect(()=>{const pop=()=>{setPath(window.location.pathname.replace(/\/$/,"")||"/");setSidebarOpen(false)};window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop)},[]);
  useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="dark"?"#111111":"#f1eee8");try{localStorage.setItem("redro-portfolio-theme",theme)}catch{}},[theme]);
@@ -64,6 +65,11 @@ function App() {
  const go=(e,url)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate(url)};
  const link=(url,label,cls="")=><a href={url} className={cls} onClick={e=>go(e,url)}>{label}</a>;
  const currentProject=path.startsWith("/projects/")?projects.find(p=>p.id===path.split("/")[2]):null;
+ const searchTerm=query.trim().toLocaleLowerCase("ar");
+ const pageAliases={"/":"home الرئيسية","/about":"about profile من أنا","/projects":"work portfolio المشاريع","/services":"services تطوير المواقع","/skills":"skills technologies التقنيات","/contact":"contact email تواصل"};
+ const matchingPages=nav.filter(([url,label])=>(label+" "+url+" "+(pageAliases[url]||"")).toLocaleLowerCase("ar").includes(searchTerm));
+ const matchingProjects=projects.filter(p=>(p.title+" "+p.category+" "+p.description+" "+p.id).toLocaleLowerCase("ar").includes(searchTerm));
+ const copyEmail=async()=>{try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText("mhamedshasho2010@gmail.com")}else{const field=document.createElement("textarea");field.value="mhamedshasho2010@gmail.com";field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("Copy unavailable")}setEmailCopyState("copied")}catch{setEmailCopyState("error")}window.setTimeout(()=>setEmailCopyState("idle"),2200)};
  let content;
  if(path==="/"||path===""){
   content=<>
@@ -83,7 +89,7 @@ function App() {
  } else if(path==="/skills"){
   content=<PageIntro eyebrow="04 / TOOLKIT" title={<>تقنيات وأدوات<br/><em>أستخدمها وأطوّر خبرتي فيها.</em></>} lead="مجالات وأدوات أستخدمها في تطوير الويب والبرمجة وأنظمة Linux والتصميم والإنتاج الرقمي."><div className="visual-skill-grid">{skillGroups.map((g,i)=><article key={g.title}><span>0{i+1}</span><h3>{g.title}</h3><div>{g.items.map(x=><b key={x}>{x}</b>)}</div></article>)}</div></PageIntro>;
  } else if(path==="/contact"){
-  content=<PageIntro eyebrow="05 / CONTACT" title={<>لديك فكرة تستحق<br/><em>أن ترى النور؟</em></>} lead="أرحب بالأفكار الجادة، الملاحظات، وفرص التعاون التقني."><div className="visual-contact-panel"><a href={emailUrl}><Mail size={22}/><span><small>البريد الإلكتروني</small><b>mhamedshasho2010@gmail.com</b></span><ArrowUpLeft/></a><a href={githubUrl} target="_blank" rel="noreferrer"><GitBranch size={22}/><span><small>المشاريع والمستودعات</small><b>GitHub / mhamedshasho</b></span><ArrowUpLeft/></a></div></PageIntro>;
+  content=<PageIntro eyebrow="05 / CONTACT" title={<>لديك فكرة تستحق<br/><em>أن ترى النور؟</em></>} lead="أرحب بالأفكار الجادة، الملاحظات، وفرص التعاون التقني."><div className="visual-contact-panel"><a href={emailUrl}><Mail size={22}/><span><small>البريد الإلكتروني</small><b>mhamedshasho2010@gmail.com</b></span><ArrowUpLeft/></a><button className="visual-copy-email" onClick={copyEmail} aria-live="polite">{emailCopyState==="copied"?<Check size={17}/>:<Copy size={17}/>} {emailCopyState==="copied"?"تم نسخ البريد الإلكتروني":emailCopyState==="error"?"تعذر النسخ، استخدم رابط البريد":"نسخ عنوان البريد الإلكتروني"}</button><a href={githubUrl} target="_blank" rel="noreferrer"><GitBranch size={22}/><span><small>المشاريع والمستودعات</small><b>GitHub / mhamedshasho</b></span><ArrowUpLeft/></a></div></PageIntro>;
  } else {
   content=<PageIntro eyebrow="404 / NOT FOUND" title={<>هذه الصفحة<br/><em>غير موجودة.</em></>} lead="قد يكون الرابط قديماً أو تمت كتابة العنوان بشكل غير صحيح.">{link("/",<>العودة للرئيسية <ArrowUpLeft size={17}/></>,"button button-solid")}</PageIntro>;
  }
@@ -93,7 +99,7 @@ function App() {
   <nav className="topbar" aria-label="التنقل الرئيسي"><a className="brand" href="/" onClick={e=>go(e,"/")}><span className="brand-mark">R<span>.</span></span><span className="brand-name">REDRO</span></a><div className="topbar-tools"><button className="icon-button menu-trigger" onClick={()=>setSidebarOpen(true)} aria-label="فتح القائمة"><Menu size={20}/><span>القائمة</span></button><button className="command-trigger" onClick={()=>setCommandOpen(true)}><Search size={16}/><span>بحث سريع</span><kbd>⌘ K</kbd></button><button className="theme-toggle" onClick={()=>setTheme(theme==="dark"?"light":"dark")} aria-label="تبديل المظهر">{theme==="dark"?<Sun size={17}/>:<Moon size={17}/>}<span>{theme==="dark"?"Light":"Dark"}</span></button></div></nav>
   <div className="visual-page-content" key={path}>{content}</div>
   <footer className="footer section-pad"><div className="footer-brand"><span className="brand-mark">R<span>.</span></span><span>استقلالية بالتوجه.<br/>Redro بالتصميم.</span></div><div className="footer-links">{nav.slice(1).map(([url,label])=><a key={url} href={url} onClick={e=>go(e,url)}>{label}</a>)}</div><div className="footer-meta">© {new Date().getFullYear()} REDRO<br/>صنع في سوريا</div></footer>
-  {commandOpen&&<div className="command-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setCommandOpen(false)}}><section className="command-panel" role="dialog" aria-modal="true" aria-label="البحث والتنقل"><div className="command-search"><Search size={18}/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن صفحة أو مشروع..."/><kbd>ESC</kbd></div><div className="command-results"><p className="command-label">الصفحات</p>{nav.filter(([url,label])=>label.includes(query)).map(([url,label])=><button key={url} onClick={()=>navigate(url)}><span>{label}</span><small>{url}</small><ChevronLeft size={16}/></button>)}<p className="command-label">المشاريع</p>{projects.filter(p=>(p.title+" "+p.category).toLowerCase().includes(query.toLowerCase())).map(p=><button key={p.id} onClick={()=>navigate("/projects/"+p.id)}><span>{p.title}</span><small>{p.category}</small><ChevronLeft size={16}/></button>)}</div></section></div>}
+  {commandOpen&&<div className="command-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setCommandOpen(false)}}><section className="command-panel" role="dialog" aria-modal="true" aria-label="البحث والتنقل"><div className="command-search"><Search size={18}/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="ابحث عن صفحة أو مشروع..."/><kbd>ESC</kbd></div><div className="command-results"><p className="command-label">الصفحات <small>{matchingPages.length}</small></p>{matchingPages.map(([url,label])=><button key={url} onClick={()=>navigate(url)}><span>{label}</span><small>{url}</small><ChevronLeft size={16}/></button>)}<p className="command-label">المشاريع <small>{matchingProjects.length}</small></p>{matchingProjects.map(p=><button key={p.id} onClick={()=>navigate("/projects/"+p.id)}><span>{p.title}</span><small>{p.category}</small><ChevronLeft size={16}/></button>)}{searchTerm&&matchingPages.length===0&&matchingProjects.length===0&&<div className="command-empty"><Search size={22}/><b>لا توجد نتائج مطابقة</b><span>جرّب كلمة مثل Redro أو Linux أو تواصل.</span></div>}</div></section></div>}
   <button className={`back-to-top ${showTop?"is-visible":""}`} onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="العودة للأعلى"><ArrowUp size={18}/></button>
  </main>;
 }
