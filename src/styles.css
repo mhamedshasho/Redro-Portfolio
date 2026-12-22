@@ -574,3 +574,73 @@ a, button, input, textarea, select, [role="button"] {
 button, a {
   touch-action: manipulation;
 }
+
+
+/* REDRO STUDIO — finishing pass: tactile surfaces, clearer hierarchy, and responsive polish */
+.visual-project-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid var(--hairline);
+  border-radius:20px;
+  background:linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  box-shadow:0 12px 38px rgba(0,0,0,.12);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease;
+}
+.visual-project-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(225,29,46,.52);
+  box-shadow:0 24px 58px rgba(0,0,0,.22),0 0 0 1px rgba(225,29,46,.08);
+}
+.visual-project-image{position:relative;display:block;overflow:hidden;isolation:isolate;aspect-ratio:16/10;background:#171313}
+.visual-project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.75,.2,1),filter .5s ease;filter:saturate(.82) contrast(1.04)}
+.visual-project-card:hover .visual-project-image img{transform:scale(1.055);filter:saturate(1.08) contrast(1.06)}
+.visual-project-image .image-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.12) 45%,rgba(0,0,0,.68));pointer-events:none}
+.image-number{position:absolute;top:17px;right:18px;color:rgba(255,255,255,.82);font:700 10px Arial,sans-serif;letter-spacing:.14em}
+.image-open{position:absolute;left:16px;bottom:15px;display:grid;place-items:center;width:39px;height:39px;border:1px solid rgba(255,255,255,.48);border-radius:50%;color:#fff;background:rgba(15,13,13,.28);backdrop-filter:blur(12px);transition:transform .3s ease,background .3s ease,border-color .3s ease}
+.visual-project-card:hover .image-open{transform:translate(-2px,-2px);background:var(--red);border-color:var(--red)}
+.visual-project-content{padding:21px 22px 23px}
+.visual-project-content h3{margin:8px 0 7px;font-size:clamp(19px,2vw,25px);letter-spacing:-.045em}
+.visual-project-content>p{margin:0;color:var(--muted);font-size:12px;line-height:2}
+.visual-project-content .visual-text-link{margin-top:17px}
+.offer-card{overflow:hidden;isolation:isolate;box-shadow:0 12px 35px rgba(0,0,0,.09)}
+.offer-card:after{content:"";position:absolute;z-index:-1;inset:auto -25% -46% 28%;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,46,.12),transparent 68%);opacity:0;transition:opacity .35s ease}
+.offer-card:hover:after{opacity:1}
+.offer-card-featured:before{content:"الأكثر طلباً";position:absolute;top:17px;left:17px;padding:6px 10px;border:1px solid rgba(225,29,46,.35);border-radius:999px;background:rgba(225,29,46,.12);color:#ff9aa4;font-size:10px;font-weight:800;letter-spacing:.02em}
+.offer-card>strong{font-variant-numeric:tabular-nums}
+.offer-card>a{min-height:40px;padding:0 2px;transition:gap .2s ease,color .2s ease}
+.offer-card>a:hover{gap:13px;color:#fff}
+.visual-section-heading{align-items:flex-end}
+.visual-section-heading h2{max-width:760px;text-wrap:balance}
+.visual-eyebrow{letter-spacing:.075em}
+.visual-contact-cta{position:relative;isolation:isolate;overflow:hidden}
+.visual-contact-cta:before{content:"R";position:absolute;z-index:-1;left:2%;bottom:-34%;font:900 clamp(220px,38vw,520px)/.8 Arial,sans-serif;letter-spacing:-.12em;color:rgba(225,29,46,.055);pointer-events:none}
+.button,.button-ghost,.button-dark{transition:transform .22s ease,box-shadow .22s ease,background .22s ease,border-color .22s ease}
+.button:hover,.button-ghost:hover,.button-dark:hover{transform:translateY(-2px)}
+.button-solid{box-shadow:0 9px 24px rgba(225,29,46,.16)}
+.button-solid:hover{box-shadow:0 14px 32px rgba(225,29,46,.25)}
+.visual-inner-page,.visual-page-heading{max-width:100%}
+.visual-project-detail{gap:clamp(24px,5vw,70px)}
+.visual-focus-row{transition:padding .2s ease,border-color .2s ease}
+.visual-focus-row:hover{padding-inline:13px;border-color:rgba(225,29,46,.35)}
+.site-shell[data-theme="light"] .visual-project-card{background:linear-gradient(155deg,#fffdfa,#f1ece4);box-shadow:0 12px 34px rgba(45,35,25,.07)}
+.site-shell[data-theme="light"] .visual-project-card:hover{box-shadow:0 22px 50px rgba(45,35,25,.13)}
+.site-shell[data-theme="light"] .visual-project-content>p{color:#655f57}
+.site-shell[data-theme="light"] .offer-card-featured:before{color:#9e2630;background:rgba(225,29,46,.08)}
+::selection{background:rgba(225,29,46,.3);color:inherit}
+@media(max-width:760px){
+  .visual-project-card{border-radius:16px}
+  .visual-project-content{padding:17px}
+  .visual-project-image{aspect-ratio:16/9}
+  .offer-card-featured:before{top:13px;left:13px}
+  .visual-contact-cta:before{left:-8%;bottom:-15%;font-size:270px}
+}
+@media(hover:none){
+  .visual-project-card:hover{transform:none}
+  .visual-project-card:hover .visual-project-image img{transform:none}
+  .offer-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .visual-project-card,.visual-project-image img,.image-open,.offer-card,.button,.button-ghost,.button-dark{transition:none!important}
+  .visual-project-card:hover,.button:hover,.button-ghost:hover,.button-dark:hover{transform:none}
+}
