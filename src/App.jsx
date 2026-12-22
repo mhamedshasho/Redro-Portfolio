@@ -46,6 +46,8 @@ export default function App() {
   const [expandedProject, setExpandedProject] = useState("store");
   const [activeSection, setActiveSection] = useState("top");
   const [showTopButton, setShowTopButton] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const [commandQuery, setCommandQuery] = useState("");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -76,6 +78,28 @@ export default function App() {
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen((open) => !open);
+      }
+      if (event.key === "Escape") {
+        setCommandOpen(false);
+        setCommandQuery("");
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!commandOpen) { setCommandQuery(""); return; }
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [commandOpen]);
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -127,6 +151,7 @@ export default function App() {
         </a>
         <div className="topbar-tools">
           <button className="icon-button menu-trigger" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة" aria-expanded={sidebarOpen} aria-controls="redro-sidebar"><Menu size={20} /><span>القائمة</span></button>
+          <button className="command-trigger" onClick={() => setCommandOpen(true)} aria-label="فتح البحث السريع"><span>بحث سريع</span><kbd>⌘ K</kbd></button>
           <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"} title={theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "Light" : "Dark"}</span></button>
         </div>
       </nav>
@@ -201,6 +226,19 @@ export default function App() {
       </section>
 
       <footer className="footer section-pad"><div className="footer-brand"><span className="brand-mark">R<span>.</span></span><span>استقلالية بالتوجه.<br />Redro بالتصميم.</span></div><div className="footer-links"><a href={emailUrl}>البريد الإلكتروني</a><a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a><a href="#top">العودة للأعلى <ArrowUpLeft size={15} /></a></div><div className="footer-meta">© {new Date().getFullYear()} REDRO<br />صنع في سوريا</div></footer>
+      {commandOpen && <div className="command-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCommandOpen(false); }}>
+        <section className="command-panel" role="dialog" aria-modal="true" aria-label="البحث والتنقل السريع">
+          <div className="command-search"><span aria-hidden="true">⌕</span><input autoFocus value={commandQuery} onChange={(event) => setCommandQuery(event.target.value)} placeholder="ابحث عن قسم أو مشروع..." aria-label="ابحث عن قسم أو مشروع" /><kbd>ESC</kbd></div>
+          <div className="command-results">
+            <p className="command-label">الأقسام</p>
+            {[["top","الرئيسية"],["about","عنّي"],["work","المشاريع"],["process","طريقة العمل"],["pricing","الأسعار"],["capabilities","المهارات"],["stack","الأدوات"],["contact","تواصل"]].filter(([id,label]) => label.toLowerCase().includes(commandQuery.toLowerCase()) || id.includes(commandQuery.toLowerCase())).map(([id,label]) => <button key={id} onClick={() => { document.getElementById(id)?.scrollIntoView({behavior:"smooth"}); setCommandOpen(false); }}><span>{label}</span><small>انتقال إلى القسم</small><ChevronLeft size={16}/></button>)}
+            <p className="command-label">المشاريع</p>
+            {projects.filter((project) => [project.title,project.category,project.description].join(" ").toLowerCase().includes(commandQuery.toLowerCase())).map((project) => <button key={project.id} onClick={() => { setExpandedProject(project.id); document.getElementById("work")?.scrollIntoView({behavior:"smooth"}); setCommandOpen(false); }}><span>{project.title}</span><small>{project.category}</small><ChevronLeft size={16}/></button>)}
+            {commandQuery && ![...projects.map((p)=>p.title+" "+p.category+" "+p.description), "الرئيسية عنّي المشاريع طريقة العمل الأسعار المهارات الأدوات تواصل"].join(" ").toLowerCase().includes(commandQuery.toLowerCase()) && <p className="command-empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>}
+          </div>
+          <div className="command-footer"><span>تنقّل أسرع داخل Redro Portfolio</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd></span></div>
+        </section>
+      </div>}
       <button className={`back-to-top ${showTopButton ? "is-visible" : ""}`} type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="العودة إلى أعلى الصفحة"><ArrowUp size={18} /></button>
     </main>
   );
