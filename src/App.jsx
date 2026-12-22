@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, GitBranch, Mail, Menu, X, Sun, Moon, ChevronLeft } from "lucide-react";
+import { ArrowDownLeft, ArrowUpLeft, ArrowUpRight, ArrowUp, GitBranch, Mail, Menu, X, Sun, Moon, ChevronLeft } from "lucide-react";
 
 const storeUrl = "https://redro-store-app.vercel.app/";
 const githubUrl = "https://github.com/mhamedshasho";
@@ -44,11 +44,50 @@ export default function App() {
   });
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [expandedProject, setExpandedProject] = useState("store");
+  const [activeSection, setActiveSection] = useState("top");
+  const [showTopButton, setShowTopButton] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#111111" : "#f1eee8");
     try { localStorage.setItem("redro-portfolio-theme", theme); } catch {}
   }, [theme]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const root = document.documentElement;
+      const maxScroll = root.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      root.style.setProperty("--scroll-progress", `${progress}%`);
+      setShowTopButton(window.scrollY > 520);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ["top", "about", "work", "process", "pricing", "capabilities", "stack", "contact"];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-18% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event) => { if (event.key === "Escape") setSidebarOpen(false); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [sidebarOpen]);
 
   useEffect(() => {
     const elements = document.querySelectorAll(".reveal");
@@ -66,8 +105,10 @@ export default function App() {
 
   return (
     <main className="site-shell" dir="rtl" data-theme={theme}>
+      <a className="skip-link" href="#top">تجاوز إلى المحتوى</a>
+      <div className="scroll-progress" aria-hidden="true" />
       <div className={`sidebar-scrim ${sidebarOpen ? "is-open" : ""}`} onClick={() => setSidebarOpen(false)} />
-      <aside className={`glass-sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label="القائمة الجانبية">
+      <aside id="redro-sidebar" className={`glass-sidebar ${sidebarOpen ? "is-open" : ""}`} aria-label="القائمة الجانبية" aria-hidden={!sidebarOpen}>
         <div className="sidebar-head">
           <a className="brand" href="#top" onClick={() => setSidebarOpen(false)}><span className="brand-mark">R<span>.</span></span><span className="brand-name">REDRO</span></a>
           <button className="icon-button sidebar-close" aria-label="إغلاق القائمة" onClick={() => setSidebarOpen(false)}><X size={19} /></button>
@@ -75,7 +116,7 @@ export default function App() {
         <div className="sidebar-profile"><span className="profile-orb">R.</span><div><strong>محمد شاشو</strong><small>مؤسس Redro · سوريا</small></div></div>
         <span className="sidebar-caption">استكشف الموقع</span>
         <nav className="sidebar-nav">
-          {[["top","الرئيسية"],["about","عنّي"],["work","المشاريع"],["pricing","الأسعار"],["stack","الأدوات"],["contact","تواصل"]].map(([href,label],i) => <a href={`#${href}`} key={href} onClick={() => setSidebarOpen(false)}><span className="sidebar-index">0{i+1}</span>{label}<ChevronLeft size={15} /></a>)}
+          {[["top","الرئيسية"],["about","عنّي"],["work","المشاريع"],["process","طريقة العمل"],["pricing","الأسعار"],["capabilities","المهارات"],["stack","الأدوات"],["contact","تواصل"]].map(([href,label],i) => <a className={activeSection === href ? "is-active" : ""} aria-current={activeSection === href ? "location" : undefined} href={`#${href}`} key={href} onClick={() => setSidebarOpen(false)}><span className="sidebar-index">{String(i+1).padStart(2,"0")}</span>{label}<ChevronLeft size={15} /></a>)}
         </nav>
         <div className="sidebar-bottom"><span className="sidebar-status" /> متاح للأفكار والتعاون</div>
       </aside>
@@ -85,7 +126,7 @@ export default function App() {
           <span className="brand-name">REDRO</span>
         </a>
         <div className="topbar-tools">
-          <button className="icon-button menu-trigger" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة"><Menu size={20} /><span>القائمة</span></button>
+          <button className="icon-button menu-trigger" onClick={() => setSidebarOpen(true)} aria-label="فتح القائمة" aria-expanded={sidebarOpen} aria-controls="redro-sidebar"><Menu size={20} /><span>القائمة</span></button>
           <button className="theme-toggle" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن"} title={theme === "dark" ? "الوضع الفاتح" : "الوضع الداكن"}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "Light" : "Dark"}</span></button>
         </div>
       </nav>
@@ -131,7 +172,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="process section-pad reveal">
+      <section className="process section-pad reveal" id="process">
         <div className="section-label"><span>03 — كيف تتحول الفكرة</span><span>من الوضوح إلى التنفيذ</span></div>
         <div className="process-grid">
           <h2>لا أبيع<br /><span>التعقيد.</span></h2>
@@ -145,7 +186,7 @@ export default function App() {
         <div className="pricing-grid">{pricing.map((item, index) => <article className={`price-card ${index === 1 ? "price-card-featured" : ""}`} key={item.number}><div className="price-top"><span>{item.number}</span><span>{item.title}</span></div><div className="price-value">{item.price}<small> USD</small></div><p>{item.note}</p><ul>{item.items.map((feature) => <li key={feature}><span>+</span>{feature}</li>)}</ul><a className="price-link" href={emailUrl}>ابدأ محادثة <ArrowUpLeft size={16} /></a></article>)}</div>
       </section>
 
-      <section className="capabilities section-pad section-lime reveal">
+      <section className="capabilities section-pad section-lime reveal" id="capabilities">
         <div className="section-label dark-label"><span>05 — كيف أعمل</span><span>وضوح قبل كل شيء</span></div>
         <div className="capability-list">{capabilities.map((item) => <article className="capability" key={item.number}><span className="cap-number">{item.number}</span><h3>{item.title}</h3><p>{item.body}</p><ArrowUpLeft className="cap-arrow" size={22} /></article>)}</div>
       </section>
@@ -159,7 +200,8 @@ export default function App() {
         <div className="contact-inner"><div className="section-label"><span>07 — لنبدأ</span><span>متاح للأفكار الجادة</span></div><h2>لديك فكرة<br /><span>تستحق التنفيذ؟</span></h2><p>أرحب بالأفكار الجادة، الملاحظات، وفرص التعاون التقني.</p><div className="contact-actions"><a className="button button-dark" href={emailUrl}><Mail size={18} /> راسلني</a><a className="button button-outline" href={githubUrl} target="_blank" rel="noreferrer"><GitBranch size={18} /> GitHub</a></div></div><div className="contact-mark" aria-hidden="true">R<span>.</span></div>
       </section>
 
-      <footer className="footer section-pad"><div className="footer-brand"><span className="brand-mark">R<span>.</span></span><span>استقلالية بالتوجه.<br />Redro بالتصميم.</span></div><div className="footer-links"><a href={emailUrl}>البريد الإلكتروني</a><a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a><a href="#top">العودة للأعلى <ArrowUpLeft size={15} /></a></div><div className="footer-meta">© 2025 REDRO<br />صنع في سوريا</div></footer>
+      <footer className="footer section-pad"><div className="footer-brand"><span className="brand-mark">R<span>.</span></span><span>استقلالية بالتوجه.<br />Redro بالتصميم.</span></div><div className="footer-links"><a href={emailUrl}>البريد الإلكتروني</a><a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a><a href="#top">العودة للأعلى <ArrowUpLeft size={15} /></a></div><div className="footer-meta">© {new Date().getFullYear()} REDRO<br />صنع في سوريا</div></footer>
+      <button className={`back-to-top ${showTopButton ? "is-visible" : ""}`} type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="العودة إلى أعلى الصفحة"><ArrowUp size={18} /></button>
     </main>
   );
 }
