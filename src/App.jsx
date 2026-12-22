@@ -26,10 +26,10 @@ const capabilities = [
 const stack = ["HTML", "CSS", "JavaScript", "React", "C++", "Git & GitHub", "Linux", "UI / UX", "CorelDRAW", "EngView", "Packmage"];
 
 const projects = [
-  { id: "store", number: "01", title: "Redro Store", category: "منصة تطبيقات وأدوات", description: "مساحة تجمع التطبيقات والأدوات التي تُبنى تحت هوية Redro.", detail: "واجهة متجر رقمية للوصول إلى منتجات Redro ومشاريعه.", href: storeUrl, action: "زيارة المتجر", accent: "redro" },
-  { id: "os", number: "02", title: "Redro OS", category: "نظام تشغيل", description: "مشروع توزيعة Linux سورية يركّز على سهولة الاستخدام وهوية Redro.", detail: "تطوير تجربة سطح مكتب مبنية على Arch Linux، مع اهتمام بالمستخدمين القادمين من Windows.", href: "https://github.com/mhamedshasho/Redro-os-", action: "مستودع المشروع", accent: "os" },
-  { id: "cash", number: "03", title: "Aleppo Center Cash", category: "إدارة ومحاسبة", description: "برنامج لإدارة العمل اليومي والفواتير ومساحات العمل المشتركة.", detail: "منتج عملي موجّه لتنظيم العمليات اليومية ومتابعة الفواتير.", href: "#contact", action: "استفسر عن المشروع", accent: "cash" },
-  { id: "connect", number: "04", title: "Redro Connect", category: "أدوات اتصال", description: "مشروع يهدف إلى ربط الهاتف بالحاسوب ضمن تجربة استخدام واضحة.", detail: "أداة مستقلة ضمن منظومة Redro.", href: "https://github.com/mhamedshasho", action: "المزيد من المشاريع", accent: "connect" },
+  { id: "store", number: "01", title: "Redro Store", category: "منصة تطبيقات وأدوات", description: "مساحة تجمع التطبيقات والأدوات التي تُبنى تحت هوية Redro.", detail: "واجهة متجر رقمية للوصول إلى منتجات Redro ومشاريعه.", overview: "منصة مركزية لاستكشاف التطبيقات والأدوات التي تصدر ضمن منظومة Redro، مع تجربة واضحة للوصول إلى المنتجات.", focus: ["تنظيم المنتجات الرقمية", "تجربة تصفح مباشرة", "هوية موحدة لمنظومة Redro"], status: "قيد التطوير المستمر", href: storeUrl, action: "زيارة المتجر", accent: "redro" },
+  { id: "os", number: "02", title: "Redro OS", category: "نظام تشغيل", description: "مشروع توزيعة Linux سورية يركّز على سهولة الاستخدام وهوية Redro.", detail: "تطوير تجربة سطح مكتب مبنية على Arch Linux، مع اهتمام بالمستخدمين القادمين من Windows.", overview: "توزيعة Linux بهوية سورية وتجربة مألوفة للمستخدمين الجدد على Linux، مع اعتماد Arch Linux أساساً للإصدارين.", focus: ["Arch Linux كأساس", "KDE Plasma وتجربة مألوفة", "نسخة Core ونسخة Core Light"], status: "قيد البناء", href: "https://github.com/mhamedshasho/Redro-os-", action: "مستودع المشروع", accent: "os" },
+  { id: "cash", number: "03", title: "Aleppo Center Cash", category: "إدارة ومحاسبة", description: "برنامج لإدارة العمل اليومي والفواتير ومساحات العمل المشتركة.", detail: "منتج عملي موجّه لتنظيم العمليات اليومية ومتابعة الفواتير.", overview: "برنامج يساعد الأعمال الصغيرة على تنظيم الفواتير والعمليات اليومية، مع دعم مساحات العمل المشتركة بين أعضاء الفريق.", focus: ["إنشاء وإدارة الفواتير", "مساحات عمل مشتركة", "تنظيم العمليات اليومية"], status: "منتج قيد التطوير", href: "#contact", action: "استفسر عن المشروع", accent: "cash" },
+  { id: "connect", number: "04", title: "Redro Connect", category: "أدوات اتصال", description: "مشروع يهدف إلى ربط الهاتف بالحاسوب ضمن تجربة استخدام واضحة.", detail: "أداة مستقلة ضمن منظومة Redro.", overview: "فكرة أداة تربط الهاتف بالحاسوب لتسهيل التواصل بين الجهازين ضمن واجهة عملية وسهلة الاستخدام.", focus: ["ربط الهاتف بالحاسوب", "تجربة استخدام مباشرة", "تكامل ضمن منظومة Redro"], status: "مرحلة التخطيط والتطوير", href: "https://github.com/mhamedshasho", action: "المزيد من المشاريع", accent: "connect" },
 ];
 
 const pricing = [
@@ -48,6 +48,8 @@ export default function App() {
   const [showTopButton, setShowTopButton] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [commandQuery, setCommandQuery] = useState("");
+  const [detailProject, setDetailProject] = useState(null);
+  const [skillFilter, setSkillFilter] = useState("all");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -86,6 +88,7 @@ export default function App() {
         setCommandOpen((open) => !open);
       }
       if (event.key === "Escape") {
+        setDetailProject(null);
         setCommandOpen(false);
         setCommandQuery("");
       }
@@ -192,7 +195,7 @@ export default function App() {
             <button className="project-card-trigger" onClick={() => setExpandedProject(expandedProject === project.id ? "" : project.id)} aria-expanded={expandedProject === project.id}>
               <span className="project-number">{project.number} / 04</span><span className="project-symbol">{project.accent === "os" ? "OS" : project.accent === "cash" ? "AC" : project.accent === "connect" ? "↗" : "R."}</span><span className="project-card-title">{project.title}</span><span className="project-category">{project.category}</span><span className="project-expand">{expandedProject === project.id ? <X size={17} /> : <ArrowUpLeft size={19} />}</span>
             </button>
-            <div className="project-card-details"><p>{project.description}</p><p className="project-detail-copy">{project.detail}</p><a href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined}>{project.action}<ArrowUpLeft size={16} /></a></div>
+            <div className="project-card-details"><p>{project.description}</p><p className="project-detail-copy">{project.detail}</p><button className="project-more" type="button" onClick={() => setDetailProject(project)}>التفاصيل <ArrowUpLeft size={15} /></button><a href={project.href} target={project.href.startsWith("http") ? "_blank" : undefined} rel={project.href.startsWith("http") ? "noreferrer" : undefined}>{project.action}<ArrowUpLeft size={16} /></a></div>
           </article>)}
         </div>
       </section>
@@ -218,7 +221,19 @@ export default function App() {
 
       <section className="stack section-pad reveal" id="stack">
         <div className="section-label"><span>06 — الأدوات</span><span>ما أستخدمه وأستكشفه</span></div>
-        <div className="stack-grid"><h2>الأدوات تتغير.<br /><span>حبّ البناء ثابت.</span></h2><div className="tags">{stack.map((item) => <span key={item} className="tag">{item}</span>)}</div></div>
+        <div className="stack-grid"><h2>الأدوات تتغير.<br /><span>حبّ البناء ثابت.</span></h2><div className="skills-explorer">
+          <div className="skill-filters" role="group" aria-label="تصفية مجموعات الأدوات">
+            {[["all","الكل"],["web","الويب"],["engineering","البرمجة"],["design","التصميم"],["systems","الأنظمة"]].map(([id,label]) => <button key={id} type="button" className={skillFilter===id?"is-active":""} onClick={()=>setSkillFilter(id)}>{label}</button>)}
+          </div>
+          <div className="skill-groups">
+            {[
+              {id:"web",title:"تطوير الويب",items:["HTML","CSS","JavaScript","React"]},
+              {id:"engineering",title:"البرمجة والأدوات",items:["C++","Git & GitHub"]},
+              {id:"systems",title:"الأنظمة",items:["Linux"]},
+              {id:"design",title:"التصميم والإنتاج",items:["UI / UX","CorelDRAW","EngView","Packmage"]}
+            ].filter(group=>skillFilter==="all"||skillFilter===group.id).map(group=><article className="skill-group" key={group.id}><div className="skill-group-heading"><span>{group.title}</span><small>{String(group.items.length).padStart(2,"0")} أدوات</small></div><div className="tags">{group.items.map(item=><span key={item} className="tag">{item}</span>)}</div></article>)}
+          </div>
+        </div></div>
       </section>
 
       <section className="contact section-pad section-paper reveal" id="contact">
@@ -226,6 +241,15 @@ export default function App() {
       </section>
 
       <footer className="footer section-pad"><div className="footer-brand"><span className="brand-mark">R<span>.</span></span><span>استقلالية بالتوجه.<br />Redro بالتصميم.</span></div><div className="footer-links"><a href={emailUrl}>البريد الإلكتروني</a><a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a><a href="#top">العودة للأعلى <ArrowUpLeft size={15} /></a></div><div className="footer-meta">© {new Date().getFullYear()} REDRO<br />صنع في سوريا</div></footer>
+      {detailProject && <div className="project-detail-overlay" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setDetailProject(null);}}>
+        <section className="project-detail-modal" role="dialog" aria-modal="true" aria-labelledby="project-detail-title">
+          <div className="project-detail-top"><span className="project-detail-kicker">REDRO / PROJECT FILE — {detailProject.number}</span><button type="button" className="icon-button project-detail-close" onClick={()=>setDetailProject(null)} aria-label="إغلاق التفاصيل"><X size={19}/></button></div>
+          <div className="project-detail-art"><span className={`project-detail-emblem project-${detailProject.accent}`}>{detailProject.accent==="os"?"OS":detailProject.accent==="cash"?"AC":detailProject.accent==="connect"?"↗":"R."}</span><span className="project-detail-watermark">REDRO</span></div>
+          <span className="project-detail-category">{detailProject.category}</span><h2 id="project-detail-title">{detailProject.title}</h2><p className="project-detail-overview">{detailProject.overview}</p>
+          <div className="project-detail-focus"><h3>محاور المشروع</h3>{detailProject.focus.map((item,index)=><div key={item}><span>0{index+1}</span>{item}</div>)}</div>
+          <div className="project-detail-bottom"><span><i/> {detailProject.status}</span><a href={detailProject.href} target={detailProject.href.startsWith("http")?"_blank":undefined} rel={detailProject.href.startsWith("http")?"noreferrer":undefined}>{detailProject.action}<ArrowUpLeft size={16}/></a></div>
+        </section>
+      </div>}
       {commandOpen && <div className="command-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setCommandOpen(false); }}>
         <section className="command-panel" role="dialog" aria-modal="true" aria-label="البحث والتنقل السريع">
           <div className="command-search"><span aria-hidden="true">⌕</span><input autoFocus value={commandQuery} onChange={(event) => setCommandQuery(event.target.value)} placeholder="ابحث عن قسم أو مشروع..." aria-label="ابحث عن قسم أو مشروع" /><kbd>ESC</kbd></div>
