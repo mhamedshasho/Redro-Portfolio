@@ -450,7 +450,7 @@ html { scroll-padding-top: 92px; }
 
 
 /* REDRO STUDIO offer-led portfolio refresh */
-:root{--red:#E11D2E}
+:root{--ink:#0A0A0A;--red:#E11D2E;--red-soft:#E11D2E}
 .availability-badge{display:inline-flex;align-items:center;gap:9px;margin:0 0 17px;padding:8px 13px;border:1px solid rgba(225,29,46,.35);border-radius:999px;background:rgba(225,29,46,.09);color:#ff9aa4;font-size:11px;font-weight:700}
 .availability-badge i{width:7px;height:7px;border-radius:50%;background:#E11D2E;box-shadow:0 0 0 4px rgba(225,29,46,.13)}
 .button-ghost{display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:12px;font-weight:700;transition:border-color .2s,background .2s}
