@@ -85,7 +85,3 @@ function App() {
 function PageIntro({eyebrow,title,lead,image,imageAlt="صورة توضيحية",children}) {
  return <section className="visual-inner-page section-pad"><div className="visual-page-heading"><span className="visual-eyebrow">{eyebrow}</span><h1>{title}</h1><p>{lead}</p></div>{image&&<div className="visual-inner-image"><img src={image} alt={imageAlt} loading="lazy"/></div>}<div className="visual-inner-content">{children}</div></section>;
 }
-function ProjectCard({project}) {
- return <article className={`visual-project-card visual-${project.accent}`}><a className="visual-project-image" href={`/projects/${project.id}`}><img src={project.image} alt={project.title} loading="lazy"/><span className="image-overlay"/><span className="image-number">{project.number} / 03</span><span className="image-open"><ArrowUpLeft size={20}/></span></a><div className="visual-project-content"><span className="visual-eyebrow">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><a className="visual-text-link" href={`/projects/${project.id}`}>اكتشف المشروع <ArrowUpLeft size={16}/></a></div></article>;
-}
-export default App;
