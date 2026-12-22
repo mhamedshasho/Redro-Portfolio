@@ -557,3 +557,20 @@ html { scroll-padding-top: 92px; }
 @media(max-width:900px){.visual-hero-stage{height:540px;min-height:0;max-width:680px;width:100%;margin-inline:auto}}
 @media(max-width:600px){.visual-hero-stage{height:420px;border-radius:20px}.stage-core{width:132px;height:158px}.stage-core-face{border-radius:18px}.stage-core-symbol{font-size:57px}.stage-core-face>b{font-size:13px}.stage-core-face>small{font-size:7px}.stage-float{min-width:112px;padding:10px 11px}.stage-float>b{font-size:15px}.stage-float>span,.stage-float>small{font-size:7px}.stage-float-code{left:4%;top:16%}.stage-float-linux{right:3%;top:27%}.stage-float-design{left:5%;bottom:17%}.stage-orbit-label{right:5%;bottom:29%;font-size:7px}.stage-bottomline{left:13px;right:13px;bottom:13px;font-size:7px}.stage-core-side{width:34px}.stage-core-top{height:34px}}
 @media(prefers-reduced-motion:reduce){.stage-halo,.stage-orbit,.stage-core,.stage-core-shadow,.stage-float,.motion-ready .motion-reveal{animation:none!important;transition:none!important}.motion-ready .motion-reveal{opacity:1;transform:none}}
+
+/* Mobile interaction polish: remove the browser's default blue tap flash
+   while keeping a clear, accessible keyboard focus indicator. */
+a, button, input, textarea, select, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid #ff6875;
+  outline-offset: 3px;
+}
+button, a {
+  touch-action: manipulation;
+}
