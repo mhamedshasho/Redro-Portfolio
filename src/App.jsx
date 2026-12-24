@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useAutoAnimate } from "@auto-animate/react";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 import {
   ArrowDown, ArrowUpLeft, ArrowUpRight, ArrowRight, Check,
   Code2, Github, Mail, Menu, Moon, Phone, Sparkles, Sun, X, Zap, Terminal
