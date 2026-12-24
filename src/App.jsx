@@ -115,7 +115,7 @@ function ProjectCard({ project, index, english }) {
 function App() {
   const [english, setEnglish] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [copied, setCopied] = useState(false);
   const [enable3D, setEnable3D] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -143,7 +143,7 @@ function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = english ? "en" : "ar";
     document.documentElement.dir = english ? "ltr" : "rtl";
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#101010" : "#f4f0e9");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#211b1d" : "#f7d9c6");
     document.title = english ? "Mohamed Shasho — Developer & Redro Founder" : "محمد شاشو — مطوّر ومؤسس Redro";
   }, [theme, english]);
 
@@ -353,6 +353,7 @@ function App() {
                 <span className="hero-visual-index">REDRO / 0{activeSlide + 1}</span>
                 <span className="hero-visual-label">{heroSlides[activeSlide].label}</span>
               </div>
+              <div className="hero-3d-badge" aria-hidden="true"><Suspense fallback={<div className="hero-3d-fallback">R<span>.</span></div>}><Scene3D /></Suspense></div>
               <div className="hero-visual-orbit orbit-a" />
               <div className="hero-visual-orbit orbit-b" />
               <div className="hero-visual-stamp"><b>R<span>.</span></b><small>INDEPENDENT<br />DIGITAL STUDIO</small></div>
