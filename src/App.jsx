@@ -1,0 +1,424 @@
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useAutoAnimate } from "@auto-animate/react";
+import {
+  ArrowDown, ArrowLeft, ArrowUpLeft, ArrowUpRight, ArrowRight, Check,
+  Code2, ExternalLink, Github, Globe2, Layers3, Mail, Menu, Monitor,
+  Moon, Phone, Send, Sparkles, Sun, X, Zap, Terminal, Box, Braces
+} from "lucide-react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const Scene3D = lazy(() => import("./Scene3D.jsx"));
+gsap.registerPlugin(ScrollTrigger);
+
+const LINKS = {
+  github: "https://github.com/mhamedshasho",
+  email: "mailto:mhamedshasho2010@gmail.com",
+  whatsapp: "https://wa.me/963995960632",
+  phone: "tel:+963995960632"
+};
+
+const PROJECTS = [
+  {
+    number: "01",
+    name: "Redro Store",
+    type: "DIGITAL PRODUCT",
+    title: "كتالوج رقمي للتطبيقات والمنتجات",
+    description: "منصة عربية وإنجليزية لاكتشاف تطبيقات Redro، مع تصنيفات وبحث وصفحات تفاصيل وتجربة قابلة للتثبيت كتطبيق ويب تقدمي.",
+    tags: ["React", "PWA", "JavaScript"],
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
+    url: "https://redro-store-app.vercel.app/",
+    repo: "https://github.com/mhamedshasho/Redro_store",
+    tone: "store"
+  },
+  {
+    number: "02",
+    name: "Redro OS",
+    type: "OPERATING SYSTEM",
+    title: "رؤية Linux بهوية Redro",
+    description: "مشروع توزيعة مبنية على Arch Linux، بإصدار مكتبي يستهدف KDE Plasma وآخر خفيف للأجهزة محدودة الموارد باستخدام XFCE.",
+    tags: ["Arch Linux", "KDE", "XFCE"],
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
+    url: "https://mhamedshasho.github.io/Redro-os-/",
+    repo: "https://github.com/mhamedshasho/Redro-os-",
+    tone: "os"
+  },
+  {
+    number: "03",
+    name: "Aleppo Center Cash",
+    type: "BUSINESS SOFTWARE",
+    title: "إدارة الحسابات والحركات المالية",
+    description: "أداة رقمية لتنظيم الحسابات والدفعات وتسجيل المبالغ المدينة والدائنة ومتابعة الأرصدة ضمن مساحة عمل واضحة.",
+    tags: ["Web", "JavaScript", "UI / UX"],
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85",
+    url: "https://github.com/mhamedshasho/Aleppo-center",
+    repo: "https://github.com/mhamedshasho/Aleppo-center",
+    tone: "cash"
+  }
+];
+
+const SKILLS = [
+  { group: "WEB ENGINEERING", items: ["HTML5", "CSS3", "JavaScript", "React", "Responsive UI", "PWA"] },
+  { group: "TOOLS & SYSTEMS", items: ["Git & GitHub", "Linux", "Arch Linux", "C++"] },
+  { group: "DESIGN & PRODUCTION", items: ["UI / UX", "CorelDRAW", "EngView", "Packmage"] }
+];
+
+const NAV = [
+  ["#work", "المشاريع", "Work"],
+  ["#about", "عنّي", "About"],
+  ["#skills", "المهارات", "Skills"],
+  ["#contact", "تواصل", "Contact"]
+];
+
+function SectionLabel({ index, children }) {
+  return <div className="section-label"><span>{index}</span><i />{children}</div>;
+}
+
+function ProjectCard({ project, index, english }) {
+  return (
+    <motion.article
+      className={"project-card project-" + project.tone}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.65, delay: index * 0.08, ease: [0.2, 0.75, 0.25, 1] }}
+      whileHover={{ y: -7 }}
+    >
+      <a className="project-visual" href={project.url} target="_blank" rel="noreferrer" aria-label={(english ? "Open " : "افتح ") + project.name}>
+        <img src={project.image} alt={project.name} loading="lazy" />
+        <span className="project-visual-shade" />
+        <span className="project-number">{project.number} / 03</span>
+        <span className="project-open"><ArrowUpRight size={19} /></span>
+        <span className="project-wordmark">{project.name}</span>
+      </a>
+      <div className="project-info">
+        <div className="project-meta"><span>{project.type}</span><span className="project-live"><i /> {english ? "SELECTED WORK" : "مشروع مختار"}</span></div>
+        <h3>{project.name}</h3>
+        <h4>{english ? project.title : project.title}</h4>
+        <p>{project.description}</p>
+        <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">
+          {english ? "Explore repository" : "استكشف المستودع"} <ArrowUpLeft size={16} />
+        </a>
+      </div>
+    </motion.article>
+  );
+}
+
+function App() {
+  const [english, setEnglish] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState("dark");
+  const [copied, setCopied] = useState(false);
+  const [projectFilter, setProjectFilter] = useState("ALL");
+  const projectsRef = useRef(null);
+  const [listRef] = useAutoAnimate({ duration: 320, easing: "ease-in-out" });
+
+  const filteredProjects = useMemo(
+    () => projectFilter === "ALL" ? PROJECTS : PROJECTS.filter(project => project.type === projectFilter),
+    [projectFilter]
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.lang = english ? "en" : "ar";
+    document.documentElement.dir = english ? "ltr" : "rtl";
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#101010" : "#f4f0e9");
+    document.title = english ? "Mohamed Shasho — Developer & Redro Founder" : "محمد شاشو — مطوّر ومؤسس Redro";
+  }, [theme, english]);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return undefined;
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 0.9
+    });
+    lenis.on("scroll", ScrollTrigger.update);
+    const ticker = time => lenis.raf(time * 1000);
+    gsap.ticker.add(ticker);
+    gsap.ticker.lagSmoothing(0);
+    return () => {
+      gsap.ticker.remove(ticker);
+      lenis.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray("[data-reveal]").forEach((element, index) => {
+        gsap.fromTo(element,
+          { y: 34, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            delay: Math.min(index % 4, 3) * 0.06,
+            ease: "power3.out",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true }
+          }
+        );
+      });
+    });
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const closeOnEscape = event => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
+  const scrollTo = id => {
+    setMenuOpen(false);
+    const target = document.querySelector(id);
+    if (!target) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) target.scrollIntoView({ behavior: "auto" });
+    else target.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("mhamedshasho2010@gmail.com");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = LINKS.email;
+    }
+  };
+
+  const t = english ? {
+    availability: "OPEN TO SELECTED PROJECTS",
+    role: "INDEPENDENT DEVELOPER · REDRO FOUNDER · SYRIA",
+    heroLine1: "I build digital",
+    heroLine2: "things with",
+    heroAccent: "purpose.",
+    intro: "I'm Mohamed Shasho — a developer and product builder focused on thoughtful interfaces, useful software, and distinctive digital experiences.",
+    viewWork: "Explore my work",
+    contact: "Let's talk",
+    scroll: "SCROLL TO EXPLORE",
+    selected: "SELECTED WORK",
+    projectsTitle: "Ideas, engineered",
+    projectsIntro: "A selection of products and experiments shaped by curiosity, iteration, and a focus on real utility.",
+    aboutLabel: "A LITTLE ABOUT ME",
+    aboutTitle: "Curiosity first.",
+    aboutTitle2: "Craft in every detail.",
+    aboutText: "I work across the layers of digital products — from structuring an idea and designing its interface to building, refining, and shipping the experience. Redro is where I bring that process together.",
+    aboutText2: "My interests move between web engineering, Linux systems, interface design, and the small details that make software feel considered.",
+    approach: "HOW I APPROACH WORK",
+    approachTitle: "Clarity over noise.",
+    approachText: "Good digital work should feel intuitive, load quickly, and make its purpose obvious. I value clear structure, responsive behavior, accessibility, and motion that supports the experience.",
+    skills: "TOOLS I WORK WITH",
+    skillsTitle: "A growing toolkit.",
+    skillsIntro: "Technologies and disciplines I use to explore, design, and build.",
+    contactEyebrow: "HAVE A PROJECT IN MIND?",
+    contactTitle: "Let's make it",
+    contactAccent: "real.",
+    contactText: "Have an idea, a collaboration in mind, or a question about my work? Send me a message.",
+    email: "Send an email",
+    whatsapp: "Message on WhatsApp",
+    footer: "Independent by nature. REDRO by design.",
+    top: "BACK TO TOP"
+  } : {
+    availability: "متاح لمشاريع مختارة",
+    role: "مطوّر مستقل · مؤسس Redro · سوريا",
+    heroLine1: "أبني تجارب",
+    heroLine2: "رقمية لها",
+    heroAccent: "معنى.",
+    intro: "أنا محمد شاشو، مطوّر ومهتم ببناء المنتجات الرقمية. أعمل على واجهات مدروسة وبرمجيات مفيدة وتجارب بصرية لها هوية واضحة.",
+    viewWork: "استكشف أعمالي",
+    contact: "لنتحدث",
+    scroll: "مرّر لاكتشاف المزيد",
+    selected: "أعمال مختارة",
+    projectsTitle: "أفكار تتحوّل إلى منتجات",
+    projectsIntro: "مجموعة من المشاريع والمنتجات التي بنيتها بدافع الفضول، والتجربة، والتركيز على الفائدة الحقيقية.",
+    aboutLabel: "نبذة عنّي",
+    aboutTitle: "الفضول أولاً.",
+    aboutTitle2: "والتفاصيل تصنع الفرق.",
+    aboutText: "أعمل على مختلف مراحل بناء المنتج الرقمي؛ من ترتيب الفكرة وتصميم الواجهة، إلى البرمجة والتحسين وإطلاق التجربة. في Redro أجمع هذه المراحل ضمن رؤية واحدة.",
+    aboutText2: "تتنقل اهتماماتي بين هندسة الويب، وأنظمة Linux، وتصميم الواجهات، والتفاصيل الصغيرة التي تجعل استخدام البرمجيات أكثر وضوحاً.",
+    approach: "كيف أعمل",
+    approachTitle: "الوضوح قبل الضجيج.",
+    approachText: "المنتج الجيد يجب أن يكون مفهوماً وسريعاً، وأن يوضح غايته من اللحظة الأولى. أهتم ببنية المحتوى، والاستجابة لكل الشاشات، وإمكانية الوصول، والحركة التي تخدم التجربة.",
+    skills: "أدوات أعمل بها",
+    skillsTitle: "مجموعة أدوات تتطور.",
+    skillsIntro: "تقنيات ومجالات أستخدمها للاستكشاف والتصميم والبناء.",
+    contactEyebrow: "هل لديك فكرة أو مشروع؟",
+    contactTitle: "لنحوّلها إلى",
+    contactAccent: "واقع.",
+    contactText: "إذا كان لديك مشروع أو فكرة تعاون أو سؤال حول أعمالي، أرسل لي رسالة.",
+    email: "راسلني بالبريد",
+    whatsapp: "تواصل عبر واتساب",
+    footer: "مستقل في العمل. Redro في الهوية.",
+    top: "العودة للأعلى"
+  };
+
+  return (
+    <div className="site-shell">
+      <header className="site-header">
+        <a className="brand" href="#home" onClick={event => { event.preventDefault(); scrollTo("#home"); }} aria-label="Redro home">
+          <span className="brand-mark">R<span>.</span></span>
+          <span className="brand-copy"><b>REDRO</b><small>MOHAMED SHASHO</small></span>
+        </a>
+        <nav className="desktop-nav" aria-label={english ? "Main navigation" : "التنقل الرئيسي"}>
+          {NAV.map(([id, ar, en]) => <a href={id} key={id} onClick={event => { event.preventDefault(); scrollTo(id); }}>{english ? en : ar}</a>)}
+        </nav>
+        <div className="header-actions">
+          <button className="icon-button language-button" onClick={() => setEnglish(value => !value)} aria-label="Switch language">{english ? "عربي" : "EN"}</button>
+          <button className="icon-button" onClick={() => setTheme(value => value === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button className="icon-button mobile-menu-button" onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && <motion.div className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.22 }}>
+          {NAV.map(([id, ar, en], index) => <motion.a key={id} href={id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.045 }} onClick={event => { event.preventDefault(); scrollTo(id); }}>{english ? en : ar}<ArrowUpLeft size={17} /></motion.a>)}
+        </motion.div>}
+      </AnimatePresence>
+
+      <main>
+        <section className="hero-section" id="home">
+          <div className="hero-noise" />
+          <div className="hero-layout page-wrap">
+            <div className="hero-copy">
+              <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+                <span className="availability-dot" />{t.availability}
+              </motion.div>
+              <motion.p className="hero-kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.12 }}>{t.role}</motion.p>
+              <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: [0.2, 0.75, 0.25, 1] }}>
+                {t.heroLine1}<br />{t.heroLine2}<br /><em>{t.heroAccent}</em>
+              </motion.h1>
+              <motion.p className="hero-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.28 }}>{t.intro}</motion.p>
+              <motion.div className="hero-actions" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
+                <button className="button button-primary" onClick={() => scrollTo("#work")}>{t.viewWork}<ArrowUpLeft size={17} /></button>
+                <button className="button button-quiet" onClick={() => scrollTo("#contact")}>{t.contact}<ArrowUpRight size={16} /></button>
+              </motion.div>
+              <motion.div className="hero-socials" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.58 }}>
+                <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
+                <a href={LINKS.email} aria-label="Email"><Mail size={17} /></a>
+                <a href={LINKS.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={17} /></a>
+                <span className="social-divider" />
+                <span>{english ? "ALEPPO, SYRIA" : "حلب، سوريا"}</span>
+              </motion.div>
+            </div>
+
+            <div className="hero-art" aria-label="Redro 3D identity artwork">
+              <div className="art-glow" />
+              <div className="art-ring art-ring-one" />
+              <div className="art-ring art-ring-two" />
+              <div className="art-crosshair crosshair-one" />
+              <div className="art-crosshair crosshair-two" />
+              <Suspense fallback={<div className="scene3d-fallback"><div className="fallback-core">R<span>.</span></div></div>}>
+                <Scene3D />
+              </Suspense>
+              <div className="art-float-card card-code"><span>01 / BUILD</span><b><Code2 size={15} /> DIGITAL CRAFT</b></div>
+              <div className="art-float-card card-system"><span>02 / EXPLORE</span><b><Terminal size={15} /> LINUX SYSTEMS</b></div>
+              <div className="art-caption"><span>FIG. 01</span><i /> <span>REDRO / DIGITAL STUDIO</span></div>
+            </div>
+          </div>
+          <div className="hero-bottom page-wrap"><span>{t.scroll}</span><ArrowDown size={16} /><span className="hero-bottom-line" /></div>
+        </section>
+
+        <section className="work-section section-space" id="work">
+          <div className="page-wrap">
+            <div className="section-heading" data-reveal>
+              <div><SectionLabel index="01">{t.selected}</SectionLabel><h2>{t.projectsTitle}</h2></div>
+              <p>{t.projectsIntro}</p>
+            </div>
+            <div className="project-toolbar" data-reveal>
+              <span>{english ? "FILTER BY TYPE" : "تصفية حسب النوع"}</span>
+              <div className="filter-buttons">
+                {[["ALL", english ? "All work" : "كل الأعمال"], ["DIGITAL PRODUCT", "Digital"], ["OPERATING SYSTEM", "Systems"], ["BUSINESS SOFTWARE", "Software"]].map(([value, label]) =>
+                  <button key={value} className={projectFilter === value ? "filter-active" : ""} onClick={() => setProjectFilter(value)}>{label}</button>
+                )}
+              </div>
+            </div>
+            <div className="projects-grid" ref={listRef}>
+              {filteredProjects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} english={english} />)}
+            </div>
+          </div>
+        </section>
+
+        <section className="about-section section-space" id="about">
+          <div className="page-wrap about-grid">
+            <div className="about-heading" data-reveal>
+              <SectionLabel index="02">{t.aboutLabel}</SectionLabel>
+              <h2>{t.aboutTitle}<br /><em>{t.aboutTitle2}</em></h2>
+              <div className="about-mark">R<span>.</span></div>
+            </div>
+            <div className="about-copy" data-reveal>
+              <p className="about-lead">{t.aboutText}</p>
+              <p>{t.aboutText2}</p>
+              <div className="about-principle">
+                <span><Sparkles size={16} /></span>
+                <div><small>{t.approach}</small><h3>{t.approachTitle}</h3><p>{t.approachText}</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="skills-section section-space" id="skills">
+          <div className="page-wrap">
+            <div className="section-heading" data-reveal>
+              <div><SectionLabel index="03">{t.skills}</SectionLabel><h2>{t.skillsTitle}</h2></div>
+              <p>{t.skillsIntro}</p>
+            </div>
+            <div className="skills-grid">
+              {SKILLS.map((group, index) => <motion.article className="skill-group" key={group.group} data-reveal whileHover={{ y: -4 }} transition={{ duration: 0.25 }}>
+                <span className="skill-index">0{index + 1}</span>
+                <h3>{group.group}</h3>
+                <div className="skill-list">{group.items.map(item => <span key={item}>{item}</span>)}</div>
+              </motion.article>)}
+            </div>
+            <div className="skills-footnote" data-reveal><Zap size={15} /><span>{english ? "Always learning. Always building." : "أتعلم باستمرار، وأحوّل المعرفة إلى تطبيق."}</span></div>
+          </div>
+        </section>
+
+        <section className="contact-section section-space" id="contact">
+          <div className="page-wrap">
+            <div className="contact-panel" data-reveal>
+              <div className="contact-orbit" />
+              <div className="contact-content">
+                <SectionLabel index="04">{t.contactEyebrow}</SectionLabel>
+                <h2>{t.contactTitle}<br /><em>{t.contactAccent}</em></h2>
+                <p>{t.contactText}</p>
+                <div className="contact-actions">
+                  <a className="button button-primary" href={LINKS.email}>{t.email}<Mail size={17} /></a>
+                  <a className="button button-outline" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{t.whatsapp}<ArrowUpRight size={17} /></a>
+                </div>
+                <button className="copy-email" onClick={copyEmail}>{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? (english ? "Copied" : "تم النسخ") : "mhamedshasho2010@gmail.com"}</button>
+              </div>
+              <div className="contact-side-note"><span>LET'S BUILD</span><b>REDRO<span>.</span></b><small>AVAILABLE FOR COLLABORATION</small></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="page-wrap footer-inner">
+          <a className="brand footer-brand" href="#home" onClick={event => { event.preventDefault(); scrollTo("#home"); }}>
+            <span className="brand-mark">R<span>.</span></span><span className="brand-copy"><b>REDRO</b><small>MOHAMED SHASHO</small></span>
+          </a>
+          <p>{t.footer}</p>
+          <div className="footer-links"><a href={LINKS.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13} /></a><a href={LINKS.email}>EMAIL <ArrowUpRight size={13} /></a></div>
+          <span className="footer-copy">© {new Date().getFullYear()} REDRO STUDIO</span>
+        </div>
+      </footer>
+
+      <button className="back-top" onClick={() => scrollTo("#home")} aria-label={t.top}><ArrowRight size={17} /></button>
+    </div>
+  );
+}
+
+export default App;
