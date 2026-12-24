@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import {
@@ -92,7 +92,7 @@ function ProjectCard({ project, index, english }) {
       whileHover={{ y: -7 }}
     >
       <a className="project-visual" href={project.url} target="_blank" rel="noreferrer" aria-label={(english ? "Open " : "افتح ") + project.name}>
-        <img src={project.image} alt={project.name} loading="lazy" />
+        <img src={project.image} alt={project.name} loading="lazy" decoding="async" />
         <span className="project-visual-shade" />
         <span className="project-number">{project.number} / 03</span>
         <span className="project-open"><ArrowUpRight size={19} /></span>
@@ -117,6 +117,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("dark");
   const [copied, setCopied] = useState(false);
+  const [enable3D, setEnable3D] = useState(false);
   const [projectFilter, setProjectFilter] = useState("ALL");
   const [listRef] = useAutoAnimate({ duration: 320, easing: "ease-in-out" });
 
@@ -169,6 +170,14 @@ function App() {
       });
     });
     return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 781px) and (prefers-reduced-motion: no-preference)");
+    const update3D = () => setEnable3D(media.matches);
+    update3D();
+    media.addEventListener("change", update3D);
+    return () => media.removeEventListener("change", update3D);
   }, []);
 
   useEffect(() => {
@@ -279,14 +288,14 @@ function App() {
           <button className="icon-button" onClick={() => setTheme(value => value === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
-          <button className="icon-button mobile-menu-button" onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
+          <button className="icon-button mobile-menu-button" onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation">
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </header>
 
       <AnimatePresence>
-        {menuOpen && <motion.div className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.22 }}>
+        {menuOpen && <motion.div id="mobile-navigation" className="mobile-menu" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.22 }}>
           {NAV.map(([id, ar, en], index) => <motion.a key={id} href={id} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.045 }} onClick={event => { event.preventDefault(); scrollTo(id); }}>{english ? en : ar}<ArrowUpLeft size={17} /></motion.a>)}
         </motion.div>}
       </AnimatePresence>
@@ -344,7 +353,7 @@ function App() {
               <span>{english ? "FILTER BY TYPE" : "تصفية حسب النوع"}</span>
               <div className="filter-buttons">
                 {[["ALL", english ? "All work" : "كل الأعمال"], ["DIGITAL PRODUCT", "Digital"], ["OPERATING SYSTEM", "Systems"], ["BUSINESS SOFTWARE", "Software"]].map(([value, label]) =>
-                  <button key={value} className={projectFilter === value ? "filter-active" : ""} onClick={() => setProjectFilter(value)}>{label}</button>
+                  <button key={value} className={projectFilter === value ? "filter-active" : ""} aria-pressed={projectFilter === value} onClick={() => setProjectFilter(value)}>{label}</button>
                 )}
               </div>
             </div>
