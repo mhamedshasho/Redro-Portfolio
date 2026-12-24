@@ -118,8 +118,21 @@ function App() {
   const [theme, setTheme] = useState("dark");
   const [copied, setCopied] = useState(false);
   const [enable3D, setEnable3D] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const [projectFilter, setProjectFilter] = useState("ALL");
   const [listRef] = useAutoAnimate({ duration: 320, easing: "ease-in-out" });
+
+  const heroSlides = [
+    { eyebrow: "01 / DIGITAL PRODUCTS", title: ["DESIGN MEETS", "CODE."], copy: english ? "Interfaces with intention. Products built to solve real problems." : "واجهات لها هدف، ومنتجات رقمية تُبنى لحل مشكلات حقيقية.", image: PROJECTS[0].image, thumb: PROJECTS[0].image, label: "PRODUCT DESIGN" },
+    { eyebrow: "02 / SYSTEMS THINKING", title: ["SYSTEMS WITH", "SOUL."], copy: english ? "Exploring Linux, open systems, and the foundations beneath the interface." : "استكشاف أنظمة Linux والبرمجيات المفتوحة وما يقف خلف الواجهة.", image: PROJECTS[1].image, thumb: PROJECTS[1].image, label: "LINUX & SYSTEMS" },
+    { eyebrow: "03 / REAL-WORLD TOOLS", title: ["IDEAS INTO", "PRODUCTS."], copy: english ? "Turning practical needs into clear, useful digital tools." : "تحويل الاحتياجات العملية إلى أدوات رقمية واضحة ومفيدة.", image: PROJECTS[2].image, thumb: PROJECTS[2].image, label: "BUSINESS SOFTWARE" }
+  ];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = window.setInterval(() => setActiveSlide(index => (index + 1) % 3), 5200);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const filteredProjects = useMemo(
     () => projectFilter === "ALL" ? PROJECTS : PROJECTS.filter(project => project.type === projectFilter),
@@ -302,45 +315,64 @@ function App() {
 
       <main>
         <section className="hero-section" id="home">
-          <div className="hero-noise" />
-          <div className="hero-layout page-wrap">
+          <div className="hero-backdrops" aria-hidden="true">
+            {heroSlides.map((slide, index) => <div key={slide.eyebrow} className={"hero-backdrop " + (activeSlide === index ? "is-active" : "")} style={{ backgroundImage: "url('" + slide.image + "')" }} />)}
+          </div>
+          <div className="hero-mauve-wash" />
+          <div className="hero-cloud hero-cloud-one" />
+          <div className="hero-cloud hero-cloud-two" />
+          <div className="hero-content page-wrap">
             <div className="hero-copy">
               <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
                 <span className="availability-dot" />{t.availability}
               </motion.div>
-              <motion.p className="hero-kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.12 }}>{t.role}</motion.p>
-              <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: [0.2, 0.75, 0.25, 1] }}>
-                {t.heroLine1}<br />{t.heroLine2}<br /><em>{t.heroAccent}</em>
-              </motion.h1>
-              <motion.p className="hero-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.28 }}>{t.intro}</motion.p>
-              <motion.div className="hero-actions" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}>
+              <p className="hero-kicker">{heroSlides[activeSlide].eyebrow} <span>·</span> {t.role}</p>
+              <AnimatePresence mode="wait">
+                <motion.div key={activeSlide} className="hero-slide-copy" initial={{ opacity: 0, x: 34, clipPath: "inset(0 0 0 100%)" }} animate={{ opacity: 1, x: 0, clipPath: "inset(0 0 0 0)" }} exit={{ opacity: 0, x: -24, clipPath: "inset(0 100% 0 0)" }} transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}>
+                  <h1>{heroSlides[activeSlide].title.map(line => <span key={line}>{line}</span>)}</h1>
+                  <p className="hero-intro">{heroSlides[activeSlide].copy}</p>
+                </motion.div>
+              </AnimatePresence>
+              <div className="hero-actions">
                 <button className="button button-primary" onClick={() => scrollTo("#work")}>{t.viewWork}<ArrowUpLeft size={17} /></button>
                 <button className="button button-quiet" onClick={() => scrollTo("#contact")}>{t.contact}<ArrowUpRight size={16} /></button>
-              </motion.div>
-              <motion.div className="hero-socials" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.58 }}>
+              </div>
+              <div className="hero-socials">
                 <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
                 <a href={LINKS.email} aria-label="Email"><Mail size={17} /></a>
                 <a href={LINKS.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Phone size={17} /></a>
                 <span className="social-divider" />
                 <span>{english ? "ALEPPO, SYRIA" : "حلب، سوريا"}</span>
-              </motion.div>
+              </div>
             </div>
-
-            <div className="hero-art" aria-label="Redro 3D identity artwork">
-              <div className="art-glow" />
-              <div className="art-ring art-ring-one" />
-              <div className="art-ring art-ring-two" />
-              <div className="art-crosshair crosshair-one" />
-              <div className="art-crosshair crosshair-two" />
-              <Suspense fallback={<div className="scene3d-fallback"><div className="fallback-core">R<span>.</span></div></div>}>
-                <Scene3D />
-              </Suspense>
-              <div className="art-float-card card-code"><span>01 / BUILD</span><b><Code2 size={15} /> DIGITAL CRAFT</b></div>
-              <div className="art-float-card card-system"><span>02 / EXPLORE</span><b><Terminal size={15} /> LINUX SYSTEMS</b></div>
-              <div className="art-caption"><span>FIG. 01</span><i /> <span>REDRO / DIGITAL STUDIO</span></div>
+            <div className="hero-visual">
+              <div className="hero-visual-glow" />
+              <div className="hero-visual-frame">
+                <img src={heroSlides[activeSlide].image} alt={heroSlides[activeSlide].label} />
+                <div className="hero-visual-shade" />
+                <span className="hero-visual-index">REDRO / 0{activeSlide + 1}</span>
+                <span className="hero-visual-label">{heroSlides[activeSlide].label}</span>
+              </div>
+              <div className="hero-visual-orbit orbit-a" />
+              <div className="hero-visual-orbit orbit-b" />
+              <div className="hero-visual-stamp"><b>R<span>.</span></b><small>INDEPENDENT<br />DIGITAL STUDIO</small></div>
+              <div className="hero-rail">
+                {heroSlides.map((slide, index) => <button key={slide.eyebrow} className={"hero-thumb " + (activeSlide === index ? "active" : "")} onClick={() => setActiveSlide(index)} aria-label={"Show " + slide.label} aria-pressed={activeSlide === index}>
+                  <img src={slide.thumb} alt="" />
+                  <span>0{index + 1}</span>
+                </button>)}
+              </div>
             </div>
           </div>
-          <div className="hero-bottom page-wrap"><span>{t.scroll}</span><ArrowDown size={16} /><span className="hero-bottom-line" /></div>
+          <div className="hero-bottom page-wrap">
+            <span>{t.scroll}</span><ArrowDown size={16} /><span className="hero-bottom-line" />
+            <span className="hero-counter">0{activeSlide + 1} <i>/ 03</i></span>
+          </div>
+          <div className="hero-discovery page-wrap">
+            <button onClick={() => scrollTo("#work")}><span className="discovery-icon"><Code2 size={18} /></span><span><b>{english ? "Selected work" : "أعمال مختارة"}</b><small>{english ? "Explore 3 featured projects" : "استكشف ثلاثة مشاريع"}</small></span><ArrowUpRight size={17} /></button>
+            <button onClick={() => scrollTo("#skills")}><span className="discovery-icon"><Terminal size={18} /></span><span><b>{english ? "Tools & systems" : "الأدوات والأنظمة"}</b><small>{english ? "My current toolkit" : "التقنيات التي أعمل بها"}</small></span><ArrowUpRight size={17} /></button>
+            <button onClick={() => scrollTo("#contact")}><span className="discovery-icon"><Mail size={18} /></span><span><b>{english ? "Start a conversation" : "ابدأ محادثة"}</b><small>{english ? "Ideas, questions, collaboration" : "أفكار وأسئلة وتعاون"}</small></span><ArrowUpRight size={17} /></button>
+          </div>
         </section>
 
         <section className="work-section section-space" id="work">
