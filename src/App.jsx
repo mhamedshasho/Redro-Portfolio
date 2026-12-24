@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import {
@@ -9,7 +9,6 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const Scene3D = lazy(() => import("./Scene3D.jsx"));
 gsap.registerPlugin(ScrollTrigger);
 
 const LINKS = {
@@ -117,7 +116,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState("light");
   const [copied, setCopied] = useState(false);
-  const [enable3D, setEnable3D] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [projectFilter, setProjectFilter] = useState("ALL");
   const [listRef] = useAutoAnimate({ duration: 320, easing: "ease-in-out" });
@@ -185,13 +183,6 @@ function App() {
     return () => ctx.revert();
   }, []);
 
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 781px) and (prefers-reduced-motion: no-preference)");
-    const update3D = () => setEnable3D(media.matches);
-    update3D();
-    media.addEventListener("change", update3D);
-    return () => media.removeEventListener("change", update3D);
-  }, []);
 
   useEffect(() => {
     const closeOnEscape = event => {
@@ -353,7 +344,6 @@ function App() {
                 <span className="hero-visual-index">REDRO / 0{activeSlide + 1}</span>
                 <span className="hero-visual-label">{heroSlides[activeSlide].label}</span>
               </div>
-              <div className="hero-3d-badge" aria-hidden="true"><Suspense fallback={<div className="hero-3d-fallback">R<span>.</span></div>}><Scene3D /></Suspense></div>
               <div className="hero-visual-orbit orbit-a" />
               <div className="hero-visual-orbit orbit-b" />
               <div className="hero-visual-stamp"><b>R<span>.</span></b><small>INDEPENDENT<br />DIGITAL STUDIO</small></div>
