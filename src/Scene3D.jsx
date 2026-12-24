@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, MeshDistortMaterial, ContactShadows, Environment } from "@react-three/drei";
+import { Float, MeshDistortMaterial, ContactShadows } from "@react-three/drei";
 import { Suspense, useRef } from "react";
 import * as THREE from "three";
 
@@ -58,7 +58,6 @@ export default function Scene3D() {
           <pointLight position={[-3, -2, 2]} intensity={22} color="#e83243" />
           <OrbitalObject />
           <ContactShadows position={[0, -2.05, 0]} opacity={0.35} scale={5} blur={2.5} far={4} />
-          <Environment preset="city" />
         </Suspense>
       </Canvas>
     </div>

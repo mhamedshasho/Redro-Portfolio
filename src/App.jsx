@@ -2,9 +2,8 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useAutoAnimate } from "@auto-animate/react";
 import {
-  ArrowDown, ArrowLeft, ArrowUpLeft, ArrowUpRight, ArrowRight, Check,
-  Code2, ExternalLink, Github, Globe2, Layers3, Mail, Menu, Monitor,
-  Moon, Phone, Send, Sparkles, Sun, X, Zap, Terminal, Box, Braces
+  ArrowDown, ArrowUpLeft, ArrowUpRight, ArrowRight, Check,
+  Code2, Github, Mail, Menu, Moon, Phone, Sparkles, Sun, X, Zap, Terminal
 } from "lucide-react";
 import Lenis from "lenis";
 import gsap from "gsap";
@@ -26,7 +25,9 @@ const PROJECTS = [
     name: "Redro Store",
     type: "DIGITAL PRODUCT",
     title: "كتالوج رقمي للتطبيقات والمنتجات",
+    titleEn: "A digital catalogue for apps and products",
     description: "منصة عربية وإنجليزية لاكتشاف تطبيقات Redro، مع تصنيفات وبحث وصفحات تفاصيل وتجربة قابلة للتثبيت كتطبيق ويب تقدمي.",
+    descriptionEn: "An Arabic and English platform to discover Redro apps, with categories, search, product pages, and an installable progressive web app experience.",
     tags: ["React", "PWA", "JavaScript"],
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85",
     url: "https://redro-store-app.vercel.app/",
@@ -38,7 +39,9 @@ const PROJECTS = [
     name: "Redro OS",
     type: "OPERATING SYSTEM",
     title: "رؤية Linux بهوية Redro",
+    titleEn: "A Linux distribution with the Redro identity",
     description: "مشروع توزيعة مبنية على Arch Linux، بإصدار مكتبي يستهدف KDE Plasma وآخر خفيف للأجهزة محدودة الموارد باستخدام XFCE.",
+    descriptionEn: "An Arch Linux-based distribution concept, with a desktop edition targeting KDE Plasma and a lighter XFCE edition for less powerful hardware.",
     tags: ["Arch Linux", "KDE", "XFCE"],
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85",
     url: "https://mhamedshasho.github.io/Redro-os-/",
@@ -50,7 +53,9 @@ const PROJECTS = [
     name: "Aleppo Center Cash",
     type: "BUSINESS SOFTWARE",
     title: "إدارة الحسابات والحركات المالية",
+    titleEn: "Accounts and financial activity management",
     description: "أداة رقمية لتنظيم الحسابات والدفعات وتسجيل المبالغ المدينة والدائنة ومتابعة الأرصدة ضمن مساحة عمل واضحة.",
+    descriptionEn: "A digital workspace for organizing accounts and payments, recording debit and credit activity, and tracking balances.",
     tags: ["Web", "JavaScript", "UI / UX"],
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85",
     url: "https://github.com/mhamedshasho/Aleppo-center",
@@ -96,8 +101,8 @@ function ProjectCard({ project, index, english }) {
       <div className="project-info">
         <div className="project-meta"><span>{project.type}</span><span className="project-live"><i /> {english ? "SELECTED WORK" : "مشروع مختار"}</span></div>
         <h3>{project.name}</h3>
-        <h4>{english ? project.title : project.title}</h4>
-        <p>{project.description}</p>
+        <h4>{english ? project.titleEn : project.title}</h4>
+        <p>{english ? project.descriptionEn : project.description}</p>
         <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">
           {english ? "Explore repository" : "استكشف المستودع"} <ArrowUpLeft size={16} />
@@ -113,7 +118,6 @@ function App() {
   const [theme, setTheme] = useState("dark");
   const [copied, setCopied] = useState(false);
   const [projectFilter, setProjectFilter] = useState("ALL");
-  const projectsRef = useRef(null);
   const [listRef] = useAutoAnimate({ duration: 320, easing: "ease-in-out" });
 
   const filteredProjects = useMemo(
