@@ -420,7 +420,7 @@ function App() {
         <section className="about-section section-space" id="about">
           <div className="page-wrap about-grid">
             <div className="about-heading" data-reveal>
-              <SectionLabel index="02">{t.aboutLabel}</SectionLabel>
+              <SectionLabel index="03">{t.aboutLabel}</SectionLabel>
               <h2>{t.aboutTitle}<br /><em>{t.aboutTitle2}</em></h2>
             </div>
             <div className="about-copy" data-reveal>
@@ -437,7 +437,7 @@ function App() {
         <section className="skills-section section-space" id="skills">
           <div className="page-wrap">
             <div className="section-heading" data-reveal>
-              <div><SectionLabel index="03">{t.skills}</SectionLabel><h2>{t.skillsTitle}</h2></div>
+              <div><SectionLabel index="04">{t.skills}</SectionLabel><h2>{t.skillsTitle}</h2></div>
               <p>{t.skillsIntro}</p>
             </div>
             <div className="skills-grid">
@@ -456,7 +456,7 @@ function App() {
             <div className="contact-panel" data-reveal>
               <div className="contact-orbit" />
               <div className="contact-content">
-                <SectionLabel index="04">{t.contactEyebrow}</SectionLabel>
+                <SectionLabel index="05">{t.contactEyebrow}</SectionLabel>
                 <h2>{t.contactTitle}<br /><em>{t.contactAccent}</em></h2>
                 <p>{t.contactText}</p>
                 <div className="contact-actions">
