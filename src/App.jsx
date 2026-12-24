@@ -282,8 +282,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#home" onClick={event => { event.preventDefault(); scrollTo("#home"); }} aria-label="Redro home">
-          <span className="brand-mark">R<span>.</span></span>
-          <span className="brand-copy"><b>REDRO</b><small>MOHAMED SHASHO</small></span>
+          <span className="brand-copy brand-wordmark"><b>REDRO</b></span>
         </a>
         <nav className="desktop-nav" aria-label={english ? "Main navigation" : "التنقل الرئيسي"}>
           {NAV.map(([id, ar, en]) => <a href={id} key={id} onClick={event => { event.preventDefault(); scrollTo(id); }}>{english ? en : ar}</a>)}
@@ -347,7 +346,7 @@ function App() {
               </div>
               <div className="hero-visual-orbit orbit-a" />
               <div className="hero-visual-orbit orbit-b" />
-              <div className="hero-visual-stamp"><b>R<span>.</span></b><small>INDEPENDENT<br />DIGITAL STUDIO</small></div>
+              <div className="hero-visual-stamp"><b>REDRO</b></div>
               <div className="hero-rail">
                 {heroSlides.map((slide, index) => <button key={slide.eyebrow} className={"hero-thumb " + (activeSlide === index ? "active" : "")} onClick={() => setActiveSlide(index)} aria-label={"Show " + slide.label} aria-pressed={activeSlide === index}>
                   <img src={slide.thumb} alt="" />
@@ -423,7 +422,6 @@ function App() {
             <div className="about-heading" data-reveal>
               <SectionLabel index="02">{t.aboutLabel}</SectionLabel>
               <h2>{t.aboutTitle}<br /><em>{t.aboutTitle2}</em></h2>
-              <div className="about-mark">R<span>.</span></div>
             </div>
             <div className="about-copy" data-reveal>
               <p className="about-lead">{t.aboutText}</p>
@@ -476,7 +474,7 @@ function App() {
       <footer className="site-footer">
         <div className="page-wrap footer-inner">
           <a className="brand footer-brand" href="#home" onClick={event => { event.preventDefault(); scrollTo("#home"); }}>
-            <span className="brand-mark">R<span>.</span></span><span className="brand-copy"><b>REDRO</b><small>MOHAMED SHASHO</small></span>
+            <span className="brand-copy brand-wordmark"><b>REDRO</b></span>
           </a>
           <p>{t.footer}</p>
           <div className="footer-links"><a href={LINKS.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13} /></a><a href={LINKS.email}>EMAIL <ArrowUpRight size={13} /></a></div>

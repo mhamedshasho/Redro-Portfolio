@@ -111,3 +111,13 @@ html[data-theme="dark"] .price-amount{border-color:rgba(255,255,255,.12)}
 html[data-theme="dark"] .price-index,html[data-theme="dark"] .price-amount span{color:#aaa09d}
 html[data-theme="dark"] .site-footer{background:#111113}
 @media(max-width:780px){.pricing-grid{grid-template-columns:1fr}.price-card{min-height:0}.price-card>p{min-height:0}}
+
+
+/* Wordmark-only branding: remove the symbol and keep REDRO as the sole logo. */
+.brand{gap:0}
+.brand-wordmark{display:block}
+.brand-wordmark b{font:900 25px/.95 var(--mono);letter-spacing:.13em;color:var(--redro-red)!important}
+.footer-brand .brand-wordmark b{font-size:21px;color:var(--redro-red)!important}
+.hero-visual-stamp{padding:12px 17px;border-color:rgba(255,255,255,.55);background:rgba(23,23,25,.48)}
+.hero-visual-stamp>b{font:900 22px/1 var(--mono);letter-spacing:.13em}
+@media(max-width:780px){.brand-wordmark b{font-size:22px}}
