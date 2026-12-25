@@ -39,6 +39,7 @@ const DOCUMENTS = {
     sections: [
       ["طبيعة الموقع", "هذا موقع تعريفي لعرض المشاريع والمعلومات ووسائل التواصل. لا ينشئ تصفح الموقع وحده عقداً لتقديم خدمة أو شراء منتج."],
       ["المشاريع والمحتوى", "تُعرض المشاريع لأغراض التعريف. قد تتغير الميزات أو الروابط أو حالة المشاريع، ولا نضمن توافر المواقع والخدمات الخارجية أو استمرارها."],
+      ["المراجعات والادعاءات", "لا يعرض الموقع حالياً تقييمات أو شهادات عملاء. أوصاف المشاريع تعكس معلومات تعريفية عن العمل ولا تمثل ضماناً لنتائج أو أداء محدد، ولا ننشر أرقاماً أو شهادات اعتماد دون أساس يمكن التحقق منه."],
       ["طلبات الخدمات والأسعار", "أي وصف أو سعر منشور هو نقطة بداية للنقاش وليس عرضاً ملزماً بحد ذاته. لا يبدأ العمل إلا بعد اتفاق مكتوب يحدد النطاق والتسليم والمدة والسعر وطريقة الدفع وأي شروط خاصة. الأسعار المعروضة بالدولار للتوضيح، والدفع للخدمات يكون بالليرة السورية حصراً وفق سعر الصرف الذي يتفق عليه الطرفان كتابةً قبل بدء العمل."],
       ["الملكية الفكرية", "تعود حقوق الشعارات والنصوص والتصاميم والأعمال إلى أصحابها المعنيين. لا يجوز نسخ مواد الموقع أو إعادة استخدامها تجارياً دون إذن صاحب الحق. الصور الحالية تُحمّل من CDN الخاص بـ Unsplash؛ لا ندّعي ملكيتها، وتخضع الصور الفردية لترخيص صاحبها وشروط Unsplash. يجب التحقق من صفحة كل صورة وترخيصها قبل إعادة استخدامها."],
       ["الاستخدام المقبول", "لا تستخدم الموقع لإرسال محتوى غير قانوني أو مسيء أو لانتهاك حقوق الآخرين أو محاولة تعطيل الموقع أو الوصول غير المصرح به."],
@@ -49,6 +50,7 @@ const DOCUMENTS = {
     enSections: [
       ["Nature of this website", "This is an informational portfolio showing projects, information, and contact methods. Merely browsing the site does not create a service contract or purchase."],
       ["Projects and content", "Projects are displayed for information. Features, links, and project status may change; availability or continuity of external websites and services is not guaranteed."],
+      ["Reviews and claims", "The site currently does not publish customer ratings or testimonials. Project descriptions are informational and do not guarantee specific results or performance. We do not publish metrics or certifications without a verifiable basis."],
       ["Service enquiries and pricing", "Any description or listed price is a starting point for discussion, not a binding offer by itself. Work begins only after a written agreement defines scope, deliverables, timing, price, payment method, and any special terms. Prices may be displayed in USD for reference; payment for services is in Syrian pounds only, using the exchange rate agreed in writing by both parties before work begins."],
       ["Intellectual property", "Rights in logos, text, designs, and projects belong to their respective owners. Do not copy or commercially reuse site materials without the rights holder's permission. Current photographs are loaded from the Unsplash CDN; we do not claim ownership of them. Individual images remain subject to their creator's licence and Unsplash terms. Verify each image source and licence before reusing it."],
       ["Acceptable use", "Do not use the site to send unlawful or abusive content, infringe others' rights, disrupt the site, or attempt unauthorised access."],
