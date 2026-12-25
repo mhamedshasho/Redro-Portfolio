@@ -235,14 +235,16 @@ html[data-theme="dark"] .skill-list span { color: var(--color-muted); background
 :root {
   --color-bg: #f5f4f1;       /* 60% — primary canvas */
   --color-surface: #ffffff;  /* 30% — cards and secondary surfaces */
-  --color-accent: #e32935;   /* 10% — Redro brand emphasis */
+  --color-accent: #b91625;   /* accessible text accent */
+  --color-accent-button: #b91625; /* accessible white-on-red button */
   --color-accent-strong: #b91625;
 }
 html[data-theme="dark"] {
   --color-bg: #19191b;
   --color-surface: #29292d;
-  --color-accent: #ef4651;
-  --color-accent-strong: #ff6570;
+  --color-accent: #ff6570;
+  --color-accent-strong: #ff8a92;
+  --color-accent-button: #b91625;
 }
 
 /* 60%: calm, uninterrupted page canvas */
@@ -277,12 +279,13 @@ html[data-theme="dark"] .about-section {
 
 /* 10%: use the brand color only for purposeful emphasis */
 .button-primary, .back-top {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-accent-button);
+  border-color: var(--color-accent-button);
+  color: #ffffff;
 }
 .button-primary:hover {
-  background: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
+  background: #8f1020;
+  border-color: #8f1020;
 }
 .section-label > span, .section-label i,
 .text-link, .hero-secondary-link:hover,
@@ -300,3 +303,67 @@ html[data-theme="dark"] .about-section {
   border-color: color-mix(in srgb, var(--color-accent) 48%, var(--color-border));
 }
 ::selection { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
+
+
+/* Privacy notice and accessibility foundations */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 800;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+#main-content { scroll-margin-top: 90px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.cookie-notice {
+  position: fixed;
+  z-index: 1000;
+  inset-inline: max(16px, calc((100vw - 1100px) / 2));
+  inset-block-end: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 18px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 18px 48px var(--color-shadow);
+}
+.cookie-notice strong { display: block; margin-bottom: 3px; font-weight: 800; }
+.cookie-notice p { margin: 0; color: var(--color-muted); font-size: .92rem; line-height: 1.6; }
+.cookie-notice a { color: var(--color-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-notice button {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-button);
+  border-color: var(--color-accent-button);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.footer-links a { min-height: 36px; display: inline-flex; align-items: center; }
+@media (max-width: 640px) {
+  .cookie-notice { inset-inline: 12px; inset-block-end: 12px; align-items: flex-start; padding: 15px; gap: 12px; }
+  .cookie-notice button { min-height: 42px; padding-inline: 13px; }
+}
+@media (prefers-contrast: more) {
+  :root { --color-muted: #444448; --color-border: #77777d; }
+  html[data-theme="dark"] { --color-muted: #d0cfd0; --color-border: #77777d; }
+}
+
+.price-cta { background: var(--color-accent-button); border-color: var(--color-accent-button); color: #fff; }
