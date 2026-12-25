@@ -47,20 +47,6 @@ const PROJECTS = [
     repo: "https://github.com/mhamedshasho/Redro-os-",
     tone: "os"
   },
-  {
-    number: "03",
-    name: "Aleppo Center Cash",
-    type: "BUSINESS SOFTWARE",
-    title: "إدارة الحسابات والحركات المالية",
-    titleEn: "Accounts and financial activity management",
-    description: "أداة رقمية لتنظيم الحسابات والدفعات وتسجيل المبالغ المدينة والدائنة ومتابعة الأرصدة ضمن مساحة عمل واضحة.",
-    descriptionEn: "A digital workspace for organizing accounts and payments, recording debit and credit activity, and tracking balances.",
-    tags: ["Web", "JavaScript", "UI / UX"],
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=85",
-    url: "https://github.com/mhamedshasho/Aleppo-center",
-    repo: "https://github.com/mhamedshasho/Aleppo-center",
-    tone: "cash"
-  }
 ];
 
 const SKILLS = [
@@ -124,12 +110,11 @@ function App() {
   const heroSlides = [
     { eyebrow: "01 / DIGITAL PRODUCTS", title: ["DESIGN MEETS", "CODE."], copy: english ? "Interfaces with intention. Products built to solve real problems." : "واجهات لها هدف، ومنتجات رقمية تُبنى لحل مشكلات حقيقية.", image: PROJECTS[0].image, thumb: PROJECTS[0].image, label: "PRODUCT DESIGN" },
     { eyebrow: "02 / SYSTEMS THINKING", title: ["SYSTEMS WITH", "SOUL."], copy: english ? "Exploring Linux, open systems, and the foundations beneath the interface." : "استكشاف أنظمة Linux والبرمجيات المفتوحة وما يقف خلف الواجهة.", image: PROJECTS[1].image, thumb: PROJECTS[1].image, label: "LINUX & SYSTEMS" },
-    { eyebrow: "03 / REAL-WORLD TOOLS", title: ["IDEAS INTO", "PRODUCTS."], copy: english ? "Turning practical needs into clear, useful digital tools." : "تحويل الاحتياجات العملية إلى أدوات رقمية واضحة ومفيدة.", image: PROJECTS[2].image, thumb: PROJECTS[2].image, label: "BUSINESS SOFTWARE" }
   ];
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = window.setInterval(() => setActiveSlide(index => (index + 1) % 3), 5200);
+    const timer = window.setInterval(() => setActiveSlide(index => (index + 1) % 2), 5200);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -357,10 +342,10 @@ function App() {
           </div>
           <div className="hero-bottom page-wrap">
             <span>{t.scroll}</span><ArrowDown size={16} /><span className="hero-bottom-line" />
-            <span className="hero-counter">0{activeSlide + 1} <i>/ 03</i></span>
+            <span className="hero-counter">0{activeSlide + 1} <i>/ 02</i></span>
           </div>
           <div className="hero-discovery page-wrap">
-            <button onClick={() => scrollTo("#work")}><span className="discovery-icon"><Code2 size={18} /></span><span><b>{english ? "Selected work" : "أعمال مختارة"}</b><small>{english ? "Explore 3 featured projects" : "استكشف ثلاثة مشاريع"}</small></span><ArrowUpRight size={17} /></button>
+            <button onClick={() => scrollTo("#work")}><span className="discovery-icon"><Code2 size={18} /></span><span><b>{english ? "Selected work" : "أعمال مختارة"}</b><small>{english ? "Explore 2 featured projects" : "استكشف مشروعين"}</small></span><ArrowUpRight size={17} /></button>
             <button onClick={() => scrollTo("#skills")}><span className="discovery-icon"><Terminal size={18} /></span><span><b>{english ? "Tools & systems" : "الأدوات والأنظمة"}</b><small>{english ? "My current toolkit" : "التقنيات التي أعمل بها"}</small></span><ArrowUpRight size={17} /></button>
             <button onClick={() => scrollTo("#contact")}><span className="discovery-icon"><Mail size={18} /></span><span><b>{english ? "Start a conversation" : "ابدأ محادثة"}</b><small>{english ? "Ideas, questions, collaboration" : "أفكار وأسئلة وتعاون"}</small></span><ArrowUpRight size={17} /></button>
           </div>
@@ -375,7 +360,7 @@ function App() {
             <div className="project-toolbar" data-reveal>
               <span>{english ? "FILTER BY TYPE" : "تصفية حسب النوع"}</span>
               <div className="filter-buttons">
-                {[["ALL", english ? "All work" : "كل الأعمال"], ["DIGITAL PRODUCT", "Digital"], ["OPERATING SYSTEM", "Systems"], ["BUSINESS SOFTWARE", "Software"]].map(([value, label]) =>
+                {[["ALL", english ? "All work" : "كل الأعمال"], ["DIGITAL PRODUCT", "Digital"], ["OPERATING SYSTEM", "Systems"], ].map(([value, label]) =>
                   <button key={value} className={projectFilter === value ? "filter-active" : ""} aria-pressed={projectFilter === value} onClick={() => setProjectFilter(value)}>{label}</button>
                 )}
               </div>
