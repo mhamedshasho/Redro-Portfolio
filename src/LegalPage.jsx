@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import "./legal.css";
 
@@ -120,7 +120,7 @@ const LABELS = {
 };
 
 export default function LegalPage({ type }) {
-  const english = document.documentElement.lang === "en";
+  const [english, setEnglish] = useState(() => document.documentElement.lang === "en");
   const doc = DOCUMENTS[type] || DOCUMENTS.privacy;
   const labels = LABELS[english ? "en" : "ar"];
   const heading = doc[english ? "en" : "ar"];
@@ -133,7 +133,7 @@ export default function LegalPage({ type }) {
   return <main className="legal-page" dir={english ? "ltr" : "rtl"}>
     <div className="legal-topbar">
       <a className="legal-wordmark" href="/">REDRO</a>
-      <a className="legal-back" href="/">{labels.back}<ArrowLeft size={16}/></a>
+      <div className="legal-top-actions"><button className="legal-language" type="button" onClick={() => setEnglish(value => !value)} aria-label={english ? "Switch language to Arabic" : "Switch language to English"}>{english ? "عربي" : "EN"}</button><a className="legal-back" href="/">{labels.back}<ArrowLeft size={16}/></a></div>
     </div>
     <article className="legal-content">
       <p className="legal-eyebrow">REDRO / LEGAL</p>
