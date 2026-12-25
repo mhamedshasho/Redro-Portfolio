@@ -235,14 +235,16 @@ html[data-theme="dark"] .skill-list span { color: var(--color-muted); background
 :root {
   --color-bg: #f5f4f1;       /* 60% — primary canvas */
   --color-surface: #ffffff;  /* 30% — cards and secondary surfaces */
-  --color-accent: #e32935;   /* 10% — Redro brand emphasis */
+  --color-accent: #b91625;   /* accessible text accent */
+  --color-accent-button: #b91625; /* accessible white-on-red button */
   --color-accent-strong: #b91625;
 }
 html[data-theme="dark"] {
   --color-bg: #19191b;
   --color-surface: #29292d;
-  --color-accent: #ef4651;
-  --color-accent-strong: #ff6570;
+  --color-accent: #ff6570;
+  --color-accent-strong: #ff8a92;
+  --color-accent-button: #b91625;
 }
 
 /* 60%: calm, uninterrupted page canvas */
@@ -277,12 +279,13 @@ html[data-theme="dark"] .about-section {
 
 /* 10%: use the brand color only for purposeful emphasis */
 .button-primary, .back-top {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--color-accent-button);
+  border-color: var(--color-accent-button);
+  color: #ffffff;
 }
 .button-primary:hover {
-  background: var(--color-accent-strong);
-  border-color: var(--color-accent-strong);
+  background: #8f1020;
+  border-color: #8f1020;
 }
 .section-label > span, .section-label i,
 .text-link, .hero-secondary-link:hover,
