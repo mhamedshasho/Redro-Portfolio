@@ -399,21 +399,21 @@ function App() {
               <article className="price-card" data-reveal>
                 <span className="price-index">01 / EDUCATION</span>
                 <div className="price-icon"><Code2 size={21} /></div>
-                <h3>{english ? "Your own course" : "تطبيق خاص بدورتك"}</h3>
-                <p>{english ? "A dedicated application for your course, plus a website to present it and reach your students." : "تطبيق خاص بدورتك التعليمية، مع موقع إلكتروني للتعريف بالدورة وعرض محتواها والوصول إلى طلابك."}</p>
+                <h3>{english ? "Business app & website" : "تطبيق وموقع خاص بعملك"}</h3>
+                <p>{english ? "A custom application and website tailored to your business and its workflow." : "تطبيق وموقع إلكتروني مصممان خصيصاً لعملك وطريقة إدارته."}</p>
                 <div className="price-amount"><strong>$50</strong><span>{english ? "one-time project price" : "السعر المرجعي للمشروع"}</span></div>
                 <a className="text-link price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
               </article>
               <article className="price-card price-card-featured" data-reveal>
                 <span className="price-index">02 / INSTITUTE MANAGEMENT</span>
                 <div className="price-icon"><Terminal size={21} /></div>
-                <h3>{english ? "Institute grades app" : "تطبيق إدارة علامات المعهد"}</h3>
+                <h3>{english ? "Institute management app" : "تطبيق إدارة المعهد"}</h3>
                 <p>{english ? "A grades-management app for 9th-grade and baccalaureate students, with comprehensive institute administration." : "تطبيق للمعاهد لمتابعة علامات طلاب الصف التاسع والبكالوريا، مع نظام إدارة متكامل للطلاب والبيانات والنتائج."}</p>
-                <div className="price-amount"><strong>$45</strong><span>{english ? "one-time project price" : "السعر المرجعي للمشروع"}</span></div>
+                <div className="price-amount"><strong>$35</strong><span>{english ? "one-time project price" : "السعر المرجعي للمشروع"}</span></div>
                 <a className="text-link price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
               </article>
             </div>
-            <p className="pricing-payment"><ArrowUpRight size={16} />{english ? "Payment is made in Syrian pounds (SYP), calculated using the agreed exchange rate at the time of payment." : "الدفع بالليرة السورية، ويُحتسب المبلغ وفق سعر الصرف المتفق عليه وقت الدفع."}</p>
+            <p className="pricing-payment"><ArrowUpRight size={16} />{english ? "Payment is accepted in Syrian pounds (SYP) only. The SYP amount is calculated using the exchange rate agreed at the time of payment." : "الدفع بالليرة السورية حصراً، ويُحدّد المبلغ بالليرة وفق سعر الصرف المتفق عليه وقت الدفع."}</p>
           </div>
         </section>
 
