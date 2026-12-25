@@ -92,7 +92,7 @@ function ProjectCard({ project, index, english }) {
       whileHover={{ y: -7 }}
     >
       <a className="project-visual" href={project.url} target="_blank" rel="noreferrer" aria-label={(english ? "Open " : "افتح ") + project.name}>
-        <img src={project.image} alt={project.name} loading="lazy" decoding="async" />
+        <img src={project.image} alt={project.name} loading="lazy" decoding="async" onError={event => { event.currentTarget.hidden = true; event.currentTarget.parentElement.classList.add("image-fallback"); }} />
         <span className="project-visual-shade" />
         <span className="project-number">{project.number} / 03</span>
         <span className="project-open"><ArrowUpRight size={19} /></span>
