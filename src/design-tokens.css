@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --color-bg: #f5f4f1;
-  --color-surface: var(--color-bg);
+  --color-surface: #ffffff;
   --color-text: #19191b;
   --color-muted: color-mix(in srgb, var(--color-text) 66%, transparent);
   --color-accent: #e32935;
@@ -23,7 +23,7 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #19191b;
-  --color-surface: #242427;
+  --color-surface: #29292d;
   --color-text: #f5f4f1;
   --color-muted: color-mix(in srgb, var(--color-text) 66%, transparent);
   --color-border: color-mix(in srgb, var(--color-text) 16%, transparent);
@@ -229,3 +229,74 @@ html[data-theme="dark"] .skill-list span { color: var(--color-muted); background
   text-align: center;
 }
 .project-visual.image-fallback::after { position: absolute; inset: 0; display: grid; place-items: center; }
+
+
+/* 60 / 30 / 10 color distribution */
+:root {
+  --color-bg: #f5f4f1;       /* 60% — primary canvas */
+  --color-surface: #ffffff;  /* 30% — cards and secondary surfaces */
+  --color-accent: #e32935;   /* 10% — Redro brand emphasis */
+  --color-accent-strong: #b91625;
+}
+html[data-theme="dark"] {
+  --color-bg: #19191b;
+  --color-surface: #29292d;
+  --color-accent: #ef4651;
+  --color-accent-strong: #ff6570;
+}
+
+/* 60%: calm, uninterrupted page canvas */
+html, body, .site-shell, main,
+.hero-section, .work-section, .pricing-section,
+.skills-section, .contact-section, .site-footer {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* 30%: clearly separated secondary surfaces */
+.site-header, .mobile-menu, .project-card, .price-card,
+.skill-group, .contact-panel, .about-principle,
+.hero-discovery {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+html[data-theme="light"] .about-section,
+html[data-theme="dark"] .about-section {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.desktop-nav {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.icon-button, .project-tags span, .skill-list span {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* 10%: use the brand color only for purposeful emphasis */
+.button-primary, .back-top {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.button-primary:hover {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+}
+.section-label > span, .section-label i,
+.text-link, .hero-secondary-link:hover,
+.contact-secondary-link:hover, .about-heading h2 em,
+.contact-content h2 em, .skill-index,
+.pricing-payment svg, .copy-email svg {
+  color: var(--color-accent);
+}
+.filter-buttons button.filter-active,
+.filter-buttons button:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.price-card-featured {
+  border-color: color-mix(in srgb, var(--color-accent) 48%, var(--color-border));
+}
+::selection { background: color-mix(in srgb, var(--color-accent) 22%, transparent); }
