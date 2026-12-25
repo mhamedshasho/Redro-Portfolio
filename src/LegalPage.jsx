@@ -69,6 +69,24 @@ const DOCUMENTS = {
       ["Browser controls", "You can block cookies or clear site data in your browser settings. Blocking may affect functions on some external websites."]
     ]
   },
+  accessibility: {
+    ar: ["إمكانية الوصول", "نهدف إلى جعل الموقع قابلاً للاستخدام عبر لوحة المفاتيح وقارئات الشاشة ومختلف الشاشات."],
+    en: ["Accessibility", "We aim to make this website usable with keyboards, screen readers, and different screen sizes."],
+    sections: [
+      ["التنقل بلوحة المفاتيح", "يمكن الوصول إلى الروابط والأزرار وعناصر التحكم باستخدام لوحة المفاتيح. يظهر مؤشر تركيز واضح، ويمكن استخدام مفتاح Escape لإغلاق قائمة الهاتف."],
+      ["النصوص البديلة", "تحتوي الصور المهمة على نصوص بديلة تصف غرضها أو محتواها. الصور الزخرفية لا ينبغي أن تكرر معلومات النص المحيط."],
+      ["التباين والقراءة", "نستخدم ألواناً ذات تباين واضح وأحجام نص قابلة للقراءة، مع الحفاظ على وضوح الروابط وحالات التركيز."],
+      ["الحركة", "يحترم الموقع إعداد تقليل الحركة في النظام، كما أن الانتقال التلقائي للشرائح متوقف ويمكن تغيير الشريحة يدوياً."],
+      ["التحسين المستمر", "قد لا تكون كل أجزاء الموقع متوافقة تماماً مع جميع التقنيات المساعدة. إذا واجهت عائقاً، أرسل وصف الصفحة والمشكلة إلى mhamedshasho2010@gmail.com وسنعمل على معالجتها."]
+    ],
+    enSections: [
+      ["Keyboard navigation", "Links, buttons, and controls are keyboard accessible. A visible focus indicator is provided, and Escape can close the mobile navigation."],
+      ["Alternative text", "Meaningful images have alternative text describing their purpose or content. Decorative images should not repeat nearby text."],
+      ["Contrast and readability", "We use clear text contrast, readable type sizes, and visible link and focus states."],
+      ["Motion", "The site respects the operating system's reduced-motion preference. Automatic slide rotation is disabled; slides can be changed manually."],
+      ["Ongoing improvements", "Some parts may not yet work perfectly with every assistive technology. If you encounter a barrier, email the page and issue description to mhamedshasho2010@gmail.com so it can be reviewed."]
+    ]
+  },
   refunds: {
     ar: ["سياسة الاسترداد", "كيف تُعالج المدفوعات والإلغاء عند الاتفاق على خدمة."],
     en: ["Refund policy", "How payments and cancellations are handled when a service is agreed."],
@@ -87,10 +105,10 @@ const DOCUMENTS = {
   }
 };
 
-const TITLES = ["privacy", "terms", "cookies", "refunds"];
+const TITLES = ["privacy", "terms", "cookies", "refunds", "accessibility"];
 const LABELS = {
-  ar: { privacy: "الخصوصية", terms: "الشروط", cookies: "ملفات الارتباط", refunds: "الاسترداد", back: "العودة إلى الموقع", updated: "آخر تحديث: 25 ديسمبر 2026", contact: "للاستفسارات", note: "هذه معلومات عامة وليست استشارة قانونية. يجب مراجعة النصوص وفق مكان تقديم الخدمات ومكان إقامة الزوار قبل الاعتماد القانوني عليها." },
-  en: { privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", back: "Back to website", updated: "Last updated: 25 December 2026", contact: "Questions", note: "This is general information, not legal advice. Have these documents reviewed against the locations where services are offered and visitors reside before relying on them legally." }
+  ar: { privacy: "الخصوصية", terms: "الشروط", cookies: "ملفات الارتباط", refunds: "الاسترداد", accessibility: "إمكانية الوصول", back: "العودة إلى الموقع", updated: "آخر تحديث: 25 ديسمبر 2026", contact: "للاستفسارات", note: "هذه معلومات عامة وليست استشارة قانونية. يجب مراجعة النصوص وفق مكان تقديم الخدمات ومكان إقامة الزوار قبل الاعتماد القانوني عليها." },
+  en: { privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", accessibility: "Accessibility", back: "Back to website", updated: "Last updated: 25 December 2026", contact: "Questions", note: "This is general information, not legal advice. Have these documents reviewed against the locations where services are offered and visitors reside before relying on them legally." }
 };
 
 export default function LegalPage({ type }) {
@@ -121,7 +139,7 @@ export default function LegalPage({ type }) {
       <aside className="legal-note">{labels.note}</aside>
       <div className="legal-contact"><h2>{labels.contact}</h2><a href="mailto:mhamedshasho2010@gmail.com">mhamedshasho2010@gmail.com <ArrowUpRight size={15}/></a></div>
       <nav className="legal-nav" aria-label={english ? "Legal pages" : "الصفحات القانونية"}>
-        {TITLES.filter(item => item !== type).map(item => <a href={"/" + (item === "privacy" ? "privacy-policy" : item === "terms" ? "terms-of-service" : item === "cookies" ? "cookie-policy" : "refund-policy")} key={item}>{labels[item]}</a>)}
+        {TITLES.filter(item => item !== type).map(item => <a href={"/" + (item === "privacy" ? "privacy-policy" : item === "terms" ? "terms-of-service" : item === "cookies" ? "cookie-policy" : item === "refunds" ? "refund-policy" : "accessibility")} key={item}>{labels[item]}</a>)}
       </nav>
     </article>
   </main>;
