@@ -123,10 +123,13 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.lang = english ? "en" : "ar";
-    document.documentElement.dir = english ? "ltr" : "rtl";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#211b1d" : "#f7d9c6");
-    document.title = english ? "Mohamed Shasho — Developer & Redro Founder" : "محمد شاشو — مطوّر ومؤسس Redro";
+    const legalPath = ["/privacy-policy", "/terms-of-service", "/cookie-policy", "/refund-policy", "/accessibility"].includes(window.location.pathname.replace(/\/$/, ""));
+    if (!legalPath) {
+      document.documentElement.lang = english ? "en" : "ar";
+      document.documentElement.dir = english ? "ltr" : "rtl";
+      document.title = english ? "Mohamed Shasho — Developer & Redro Founder" : "محمد شاشو — مطوّر ومؤسس Redro";
+    }
   }, [theme, english]);
 
   useEffect(() => {
