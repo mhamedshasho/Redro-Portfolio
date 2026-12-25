@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import LegalPage from "./LegalPage.jsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import {
@@ -78,9 +79,9 @@ function ProjectCard({ project, index, english }) {
       whileHover={{ y: -7 }}
     >
       <a className="project-visual" href={project.url} target="_blank" rel="noreferrer" aria-label={(english ? "Open " : "افتح ") + project.name}>
-        <img src={project.image} alt={project.name} loading="lazy" decoding="async" onError={event => { event.currentTarget.hidden = true; event.currentTarget.parentElement.classList.add("image-fallback"); }} />
+        <img src={project.image} alt={(english ? "Project preview: " : "معاينة مشروع: ") + project.name} loading="lazy" decoding="async" onError={event => { event.currentTarget.hidden = true; event.currentTarget.parentElement.classList.add("image-fallback"); }} />
         <span className="project-visual-shade" />
-        <span className="project-number">{project.number} / 03</span>
+        <span className="project-number">{project.number} / 02</span>
         <span className="project-open"><ArrowUpRight size={19} /></span>
         <span className="project-wordmark">{project.name}</span>
       </a>
@@ -105,6 +106,7 @@ function App() {
   const [copied, setCopied] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const [projectFilter, setProjectFilter] = useState("ALL");
+  const [cookieNoticeOpen, setCookieNoticeOpen] = useState(true);
   const [listRef] = useAutoAnimate({ duration: 320, easing: "ease-in-out" });
 
   const heroSlides = [
@@ -112,11 +114,7 @@ function App() {
     { eyebrow: "02 / SYSTEMS THINKING", title: ["SYSTEMS WITH", "SOUL."], copy: english ? "Exploring Linux, open systems, and the foundations beneath the interface." : "استكشاف أنظمة Linux والبرمجيات المفتوحة وما يقف خلف الواجهة.", image: PROJECTS[1].image, thumb: PROJECTS[1].image, label: "LINUX & SYSTEMS" },
   ];
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const timer = window.setInterval(() => setActiveSlide(index => (index + 1) % 2), 5200);
-    return () => window.clearInterval(timer);
-  }, []);
+
 
   const filteredProjects = useMemo(
     () => projectFilter === "ALL" ? PROJECTS : PROJECTS.filter(project => project.type === projectFilter),
@@ -263,8 +261,13 @@ function App() {
     top: "العودة للأعلى"
   };
 
+  const legalRoutes = { "/privacy-policy": "privacy", "/terms-of-service": "terms", "/cookie-policy": "cookies", "/refund-policy": "refunds", "/accessibility": "accessibility" };
+  const legalType = legalRoutes[window.location.pathname.replace(/\\/$/, "")];
+  if (legalType) return <LegalPage type={legalType} />;
+
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">{english ? "Skip to content" : "تجاوز إلى المحتوى"}</a>
       <header className="site-header">
         <a className="brand" href="#home" onClick={event => { event.preventDefault(); scrollTo("#home"); }} aria-label="Redro home">
           <span className="brand-copy brand-wordmark"><b>REDRO</b></span>
@@ -289,7 +292,7 @@ function App() {
         </motion.div>}
       </AnimatePresence>
 
-      <main>
+      <main id="main-content">
         <section className="hero-section" id="home">
           <div className="hero-backdrops" aria-hidden="true">
             {heroSlides.map((slide, index) => <div key={slide.eyebrow} className={"hero-backdrop " + (activeSlide === index ? "is-active" : "")} style={{ backgroundImage: "url('" + slide.image + "')" }} />)}
@@ -324,7 +327,7 @@ function App() {
             <div className="hero-visual">
               <div className="hero-visual-glow" />
               <div className="hero-visual-frame">
-                <img src={heroSlides[activeSlide].image} alt={heroSlides[activeSlide].label} />
+                <img src={heroSlides[activeSlide].image} alt={(english ? "Featured visual: " : "صورة توضيحية: ") + heroSlides[activeSlide].label} />
                 <div className="hero-visual-shade" />
                 <span className="hero-visual-index">REDRO / 0{activeSlide + 1}</span>
                 <span className="hero-visual-label">{heroSlides[activeSlide].label}</span>
@@ -448,7 +451,7 @@ function App() {
                   <a className="button button-primary" href={LINKS.email}>{t.email}<Mail size={17} /></a>
                   <a className="contact-secondary-link" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{t.whatsapp}<ArrowUpRight size={17} /></a>
                 </div>
-                <button className="copy-email" onClick={copyEmail}>{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? (english ? "Copied" : "تم النسخ") : "mhamedshasho2010@gmail.com"}</button>
+                <button className="copy-email" onClick={copyEmail} aria-label={english ? "Copy email address" : "نسخ عنوان البريد الإلكتروني"} aria-live="polite">{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? (english ? "Copied" : "تم النسخ") : "mhamedshasho2010@gmail.com"}</button>
               </div>
               <div className="contact-side-note"><span>LET'S BUILD</span><b>REDRO<span>.</span></b><small>AVAILABLE FOR COLLABORATION</small></div>
             </div>
@@ -462,10 +465,15 @@ function App() {
             <span className="brand-copy brand-wordmark"><b>REDRO</b></span>
           </a>
           <p>{t.footer}</p>
-          <div className="footer-links"><a href={LINKS.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13} /></a><a href={LINKS.email}>EMAIL <ArrowUpRight size={13} /></a></div>
+          <div className="footer-links"><a href="/privacy-policy">{english ? "PRIVACY" : "الخصوصية"}</a><a href="/terms-of-service">{english ? "TERMS" : "الشروط"}</a><a href="/cookie-policy">{english ? "COOKIES" : "ملفات الارتباط"}</a><a href="/refund-policy">{english ? "REFUNDS" : "الاسترداد"}</a><a href="/accessibility">{english ? "ACCESSIBILITY" : "إمكانية الوصول"}</a><a href={LINKS.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight size={13} /></a><a href={LINKS.email}>EMAIL <ArrowUpRight size={13} /></a></div>
           <span className="footer-copy">© {new Date().getFullYear()} REDRO STUDIO</span>
         </div>
       </footer>
+
+      {cookieNoticeOpen && <aside className="cookie-notice" role="status" aria-label={english ? "Cookie information" : "معلومات ملفات الارتباط"}>
+        <div><strong>{english ? "Privacy by default" : "الخصوصية افتراضياً"}</strong><p>{english ? "This site does not use analytics or advertising cookies. External images and fonts may be requested from their providers." : "لا يستخدم الموقع ملفات تحليلات أو إعلانات. قد تُحمّل الصور والخطوط من مزوديها الخارجيين."} <a href="/cookie-policy">{english ? "Cookie policy" : "سياسة ملفات الارتباط"}</a></p></div>
+        <button type="button" onClick={() => setCookieNoticeOpen(false)} aria-label={english ? "Dismiss cookie notice" : "إغلاق إشعار ملفات الارتباط"}>{english ? "Got it" : "حسناً"}</button>
+      </aside>}
 
       <button className="back-top" onClick={() => scrollTo("#home")} aria-label={t.top}><ArrowRight size={17} /></button>
     </div>
