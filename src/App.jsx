@@ -410,7 +410,7 @@ function App() {
                 <h3>{english ? "Institute grades app" : "تطبيق إدارة علامات المعهد"}</h3>
                 <p>{english ? "A grades-management app for 9th-grade and baccalaureate students, with comprehensive institute administration." : "تطبيق للمعاهد لمتابعة علامات طلاب الصف التاسع والبكالوريا، مع نظام إدارة متكامل للطلاب والبيانات والنتائج."}</p>
                 <div className="price-amount"><strong>$45</strong><span>{english ? "one-time project price" : "السعر المرجعي للمشروع"}</span></div>
-                <a className="button button-primary price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
+                <a className="text-link price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
               </article>
             </div>
             <p className="pricing-payment"><ArrowUpRight size={16} />{english ? "Payment is made in Syrian pounds (SYP), calculated using the agreed exchange rate at the time of payment." : "الدفع بالليرة السورية، ويُحتسب المبلغ وفق سعر الصرف المتفق عليه وقت الدفع."}</p>
