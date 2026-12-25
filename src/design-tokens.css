@@ -163,3 +163,58 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Solid surfaces only: photography remains the sole image layer. */
+html[data-theme="light"] body,
+html[data-theme="light"] .site-shell,
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site-shell {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+html[data-theme="dark"] .work-section,
+html[data-theme="dark"] .pricing-section,
+html[data-theme="dark"] .skills-section,
+html[data-theme="dark"] .contact-section { background: var(--color-bg); }
+html[data-theme="dark"] .about-section { background: var(--color-surface); color: var(--color-text); }
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .about-heading h2,
+html[data-theme="dark"] .contact-content h2,
+html[data-theme="dark"] .project-info h3,
+html[data-theme="dark"] .project-info h4,
+html[data-theme="dark"] .price-card h3,
+html[data-theme="dark"] .skill-group h3 { color: var(--color-text); }
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .price-card,
+html[data-theme="dark"] .skill-group,
+html[data-theme="dark"] .contact-panel,
+html[data-theme="dark"] .about-principle,
+html[data-theme="dark"] .hero-discovery { background: var(--color-surface); border-color: var(--color-border); }
+html[data-theme="dark"] .project-info > p,
+html[data-theme="dark"] .price-card > p,
+html[data-theme="dark"] .about-copy > p,
+html[data-theme="dark"] .contact-content > p { color: var(--color-muted); }
+html[data-theme="dark"] .project-tags span,
+html[data-theme="dark"] .skill-list span { color: var(--color-muted); background: var(--color-bg); border-color: var(--color-border); }
+.hero-visual-shade,
+.project-visual-shade { background: rgba(18, 18, 20, .42); }
+.skill-group,
+.contact-panel,
+.price-card-featured { background: var(--color-surface); background-image: none; }
+.hero-backdrop:after,
+.hero-mauve-wash { background-image: none; }
+.hero-copy h1 { background-image: none; }
+.hero-cloud, .hero-visual-glow, .hero-visual-orbit, .contact-orbit { display: none; }
+.hero-visual-frame, .project-visual { border-radius: var(--radius-md); }
+.hero-visual-frame { transform: none; }
+.project-visual img, .hero-visual-frame img { filter: none; }
+.project-meta, .hero-kicker, .price-index, .skill-index, .footer-copy { font-size: .78rem; }
+.project-tags span, .skill-list span, .price-amount span, .footer-inner > p { font-size: .88rem; }
+.section-label, .project-info > p, .price-card > p, .about-copy > p, .contact-content > p { font-size: 1rem; }
+.hero-actions, .contact-actions { flex-wrap: nowrap; }
+.hero-actions > *, .contact-actions > * { white-space: nowrap; }
+@media (max-width: 380px) {
+  .hero-actions, .contact-actions { gap: 8px; }
+  .hero-actions .button, .contact-actions .button { padding-inline: 11px; font-size: .84rem; }
+  .hero-secondary-link, .contact-secondary-link { font-size: .88rem; }
+}
