@@ -141,7 +141,7 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = english ? "en" : "ar";
-    document.documentElement.dir = english ? "ltr" : "rtl";
+    document.documentElement.dir = "ltr";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#211b1d" : "#f7d9c6");
     document.title = english ? "Mohamed Shasho — Developer & Redro Founder" : "محمد شاشو — مطوّر ومؤسس Redro";
   }, [theme, english]);
@@ -326,7 +326,7 @@ function App() {
               </AnimatePresence>
               <div className="hero-actions">
                 <button className="button button-primary" onClick={() => scrollTo("#work")}>{t.viewWork}<ArrowUpLeft size={17} /></button>
-                <button className="button button-quiet" onClick={() => scrollTo("#contact")}>{t.contact}<ArrowUpRight size={16} /></button>
+                <a className="hero-secondary-link" href="#contact" onClick={event => { event.preventDefault(); scrollTo("#contact"); }}>{t.contact}<ArrowUpRight size={16} /></a>
               </div>
               <div className="hero-socials">
                 <a href={LINKS.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
@@ -381,7 +381,7 @@ function App() {
               </div>
             </div>
             <div className="projects-grid" ref={listRef}>
-              {filteredProjects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} english={english} />)}
+              {filteredProjects.length ? filteredProjects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} english={english} />) : <p className="empty-state">{english ? "No projects match this filter yet." : "لا توجد مشاريع ضمن هذا التصنيف حالياً."}</p> }
             </div>
           </div>
         </section>
@@ -402,7 +402,7 @@ function App() {
                 <h3>{english ? "Your own course" : "تطبيق خاص بدورتك"}</h3>
                 <p>{english ? "A dedicated application for your course, plus a website to present it and reach your students." : "تطبيق خاص بدورتك التعليمية، مع موقع إلكتروني للتعريف بالدورة وعرض محتواها والوصول إلى طلابك."}</p>
                 <div className="price-amount"><strong>$50</strong><span>{english ? "one-time project price" : "السعر المرجعي للمشروع"}</span></div>
-                <a className="button button-primary price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
+                <a className="text-link price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
               </article>
               <article className="price-card price-card-featured" data-reveal>
                 <span className="price-index">02 / INSTITUTE MANAGEMENT</span>
@@ -413,7 +413,7 @@ function App() {
                 <a className="button button-primary price-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{english ? "Discuss this project" : "اطلب هذا المشروع"}<ArrowUpLeft size={17} /></a>
               </article>
             </div>
-            <p className="pricing-payment"><span>↗</span>{english ? "Payment is made in Syrian pounds (SYP), calculated using the agreed exchange rate at the time of payment." : "الدفع بالليرة السورية، ويُحتسب المبلغ وفق سعر الصرف المتفق عليه وقت الدفع."}</p>
+            <p className="pricing-payment"><ArrowUpRight size={16} />{english ? "Payment is made in Syrian pounds (SYP), calculated using the agreed exchange rate at the time of payment." : "الدفع بالليرة السورية، ويُحتسب المبلغ وفق سعر الصرف المتفق عليه وقت الدفع."}</p>
           </div>
         </section>
 
@@ -461,7 +461,7 @@ function App() {
                 <p>{t.contactText}</p>
                 <div className="contact-actions">
                   <a className="button button-primary" href={LINKS.email}>{t.email}<Mail size={17} /></a>
-                  <a className="button button-outline" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{t.whatsapp}<ArrowUpRight size={17} /></a>
+                  <a className="contact-secondary-link" href={LINKS.whatsapp} target="_blank" rel="noreferrer">{t.whatsapp}<ArrowUpRight size={17} /></a>
                 </div>
                 <button className="copy-email" onClick={copyEmail}>{copied ? <Check size={15} /> : <Mail size={15} />}{copied ? (english ? "Copied" : "تم النسخ") : "mhamedshasho2010@gmail.com"}</button>
               </div>
