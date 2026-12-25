@@ -349,7 +349,8 @@ a:focus-visible, button:focus-visible {
   padding: 0 18px;
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-sm);
-  background: var(--color-accent);
+  background: var(--color-accent-button);
+  border-color: var(--color-accent-button);
   color: white;
   font-weight: 800;
   cursor: pointer;
@@ -364,3 +365,5 @@ a:focus-visible, button:focus-visible {
   :root { --color-muted: #444448; --color-border: #77777d; }
   html[data-theme="dark"] { --color-muted: #d0cfd0; --color-border: #77777d; }
 }
+
+.price-cta { background: var(--color-accent-button); border-color: var(--color-accent-button); color: #fff; }
