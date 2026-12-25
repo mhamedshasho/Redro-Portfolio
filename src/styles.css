@@ -295,3 +295,5 @@ html[data-theme="dark"] .skill-list span{border-color:rgba(255,255,255,.1);color
  .footer-links{margin-inline-start:auto}
 }
 @media(prefers-reduced-motion:reduce){.project-visual img,.project-card,.hero-discovery button{transition:none!important}}
+
+/* Legacy gradients are disabled by the centralized visual system. */
