@@ -124,7 +124,7 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.lang = english ? "en" : "ar";
-    document.documentElement.dir = "ltr";
+    document.documentElement.dir = english ? "ltr" : "rtl";
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#211b1d" : "#f7d9c6");
     document.title = english ? "Mohamed Shasho — Developer & Redro Founder" : "محمد شاشو — مطوّر ومؤسس Redro";
   }, [theme, english]);
@@ -262,7 +262,7 @@ function App() {
   };
 
   const legalRoutes = { "/privacy-policy": "privacy", "/terms-of-service": "terms", "/cookie-policy": "cookies", "/refund-policy": "refunds", "/accessibility": "accessibility" };
-  const legalType = legalRoutes[window.location.pathname.replace(/\\/$/, "")];
+  const legalType = legalRoutes[window.location.pathname.replace(/\/$/, "")];
   if (legalType) return <LegalPage type={legalType} />;
 
   return (
